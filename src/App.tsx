@@ -10,6 +10,9 @@ import { trackPageView } from './lib/analytics'
 // ✅ Code splitting — كل صفحة أصبحت ملفاً منفصلاً يُحمَّل فقط عند زيارتها فعلياً،
 // بدل تحميل كود كل صفحات النظام (30+ صفحة) دفعة واحدة حتى لزائر لم يسجّل دخول بعد
 const Login               = lazy(() => import('./pages/Login'))
+// ✅ نسخة on-premise فقط — صفحة عامة دوماً (حتى بلا دخول)، لأن التفعيل خطوة
+// تمهيدية قد تحدث قبل وجود أي مستخدم يسجّل دخول أصلاً
+const Activation          = lazy(() => import('./pages/Activation'))
 const Dashboard           = lazy(() => import('./pages/Dashboard'))
 const Patients            = lazy(() => import('./pages/Patients'))
 const Doctors             = lazy(() => import('./pages/Doctors'))
@@ -110,6 +113,7 @@ function App() {
         <Route path="/card" element={<CardPage />} />
         {/* ── عام ── */}
        <Route path="/login/:subdomain?" element={<Login />} />
+        <Route path="/activate" element={<Activation />} />
 
         {/* ── Dashboard ── */}
         <Route path="/dashboard" element={

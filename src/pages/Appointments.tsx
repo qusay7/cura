@@ -1048,15 +1048,22 @@ export default function Appointments() {
     return () => window.removeEventListener('cura-lang-change', handleLangChange)
   }, [])
 
+  // ✅ آلية الأرشفة — بدون "من تاريخ" محدَّد، السيرفر يُرجع السنة الحالية
+  // فقط افتراضياً (بدل كل السجل التاريخي كما كان سابقاً). اختيار "من تاريخ"
+  // أقدم بحقل البحث الموجود يُعيد الجلب من السيرفر فعلياً بهذا المدى
+  // (كان فلترة على نفس المصفوفة المحمَّلة مسبقاً بالكامل فقط) — هذا ما يسمح
+  // بعرض "الأرشيف" (سنوات سابقة) دون أي عنصر واجهة جديد
   const fetchAppointments = () => {
+    setLoading(true)
     const startTime = Date.now()
-    api.get('/appointments')
+    const query = searchDateFrom ? `?dateFrom=${searchDateFrom.toISOString()}` : ''
+    api.get(`/appointments${query}`)
       .then(res => setAppointments(Array.isArray(res.data) ? res.data : []))
       .catch(() => navigate('/login'))
       .finally(() => { setTimeout(() => setLoading(false), Math.max(0, 800 - (Date.now() - startTime))) })
   }
 
-  useEffect(() => { fetchAppointments() }, [])
+  useEffect(() => { fetchAppointments() }, [searchDateFrom])
 
   const handleStatusChange = async (id: string, newStatus: string, e: React.MouseEvent) => {
     e.stopPropagation(); setChangingStatus(id)
