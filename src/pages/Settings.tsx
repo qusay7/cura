@@ -641,6 +641,12 @@ export default function Settings() {
 
   // Subscription
   const [subscription, setSubscription] = useState<any>(null)
+  // ✅ نسخة on-premise فقط — موجودة لو /api/license/status رجّعت 200 (تسجَّل
+  // ILicenseService بالـ DI). الاشتراك المعروض أعلاه مبني على نظام Subscriptions
+  // السحابي، وهو غير ذي صلة هنا (كل عيادة محلية تحصل تلقائياً على تجربة مجانية
+  // 14 يوم بالتسجيل، بلا علاقة بترخيصها الفعلي) — فنعرض بطاقة الترخيص المحلي
+  // بدلاً منه كلياً عند توفّره
+  const [localLicense, setLocalLicense] = useState<{ maxUsers: number; maxDoctors: number; maxPatients: number; maxDailyMessages: number } | null>(null)
 
   // WhatsApp
   const [whatsappStatus, setWhatsappStatus] = useState<string>('not_started')
@@ -756,6 +762,14 @@ export default function Settings() {
 
         const subRes = await api.get(`/subscriptions/clinic/${user.clinicId}`)
         setSubscription(subRes.data)
+
+        try {
+          const licenseRes = await api.get('/license/status')
+          if (licenseRes.data?.isActivated) setLocalLicense(licenseRes.data)
+        } catch {
+          // ✅ 404 متوقَّع تماماً على نسخة الويب (ILicenseService غير مسجَّل) —
+          // ليس خطأ يستدعي أي رسالة للمستخدم
+        }
       }
       setAccountForm(prev => ({ ...prev, fullName: user.fullName ?? '' }))
     } catch (err) {
@@ -1147,7 +1161,25 @@ export default function Settings() {
         {/* Subscription Tab */}
         {activeTab === 'subscription' && (
           <div className="subscription-card">
-            {subscription ? (
+            {localLicense ? (
+              <>
+                <div className="subscription-header">
+                  <div className="subscription-plan">🖥️ {isAr ? 'نسخة محلية مرخَّصة (on-premise)' : 'Licensed on-premise installation'}</div>
+                </div>
+                <div className="subscription-body">
+                  <div style={{ paddingTop: 20, marginTop: 8, borderTop: `1px solid ${BORDER}` }}>
+                    <UsageBar label={t.doctors} current={subscription?.currentDoctors ?? 0} max={localLicense.maxDoctors} lang={lang} />
+                    <UsageBar label={t.users} current={subscription?.currentUsers ?? 0} max={localLicense.maxUsers} lang={lang} />
+                    <UsageBar label={t.patientsThisMonth} current={subscription?.currentPatients ?? 0} max={localLicense.maxPatients} lang={lang} />
+                  </div>
+                  <p style={{ fontSize: 12, color: TEXT_MUTED, marginTop: 16 }}>
+                    {isAr
+                      ? 'هذه حدود ترخيصك المحلي — بلا تاريخ انتهاء، ولا علاقة لها بأي تجربة مجانية مرتبطة بهذا الحساب'
+                      : 'These are your local license limits — no expiry date, unrelated to any free-trial period on this account'}
+                  </p>
+                </div>
+              </>
+            ) : subscription ? (
               <>
                 <div className="subscription-header">
                   <div className="subscription-plan">💎 {subscription.planName}</div>
