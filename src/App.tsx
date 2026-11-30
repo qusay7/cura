@@ -1,5 +1,6 @@
-import { useEffect, lazy, Suspense } from 'react'
+import { useEffect, useState, lazy, Suspense } from 'react'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import api from './api/axios'
 import Layout from './components/Layout'
 import ProtectedRoute from './components/ProtectedRoute'
 import PWAInstallPrompt from './components/PWAInstallPrompt'
@@ -76,9 +77,31 @@ const applyDocumentLang = (lang: 'ar' | 'en') => {
 
 // ✅ الـ PWA يفتح دومًا على start_url ("/"). إذا كانت عيادة محفوظة ولا يوجد
 // تسجيل دخول فعّال، اذهب مباشرة لواجهة تسجيل الدخول الخاصة بها بدل الصفحة الرئيسية
+const isOnPremBuild = import.meta.env.VITE_DEPLOYMENT_MODE === 'onprem'
+
 function RootRoute() {
   const hasToken = !!localStorage.getItem('_auth_tokens')
   const savedSubdomain = localStorage.getItem('clinicSubdomain')
+  // ✅ نسخة on-premise فقط (عبر علم وقت البناء، لا فحص وقت التشغيل) — بدون
+  // هذا الفحص كانت الصفحة التسويقية السحابية (LandingPage) تظهر دوماً على
+  // الجذر بدل شاشة التفعيل أو تسجيل الدخول. مقيَّد بعلم البناء حتى لا يؤثر
+  // على الـ prerendering الثابت لنسخة الويب (لا يوجد useEffect وقت SSR أصلاً،
+  // لكن نتجنّب حتى الحالة الأولية "جارٍ التحميل" على صفحة تسويقية مُفهرَسة)
+  const [onPremStatus, setOnPremStatus] = useState<{ isActivated: boolean } | null | 'checking'>(
+    isOnPremBuild ? 'checking' : null
+  )
+
+  useEffect(() => {
+    if (!isOnPremBuild) return
+    api.get('/license/status')
+      .then(res => setOnPremStatus(res.data))
+      .catch(() => setOnPremStatus(null))
+  }, [])
+
+  if (onPremStatus === 'checking') return <LoadingScreen fullScreen />
+  if (onPremStatus) {
+    return <Navigate to={onPremStatus.isActivated ? '/login' : '/activate'} replace />
+  }
 
   if (!hasToken && savedSubdomain) {
     return <Navigate to={`/login/${savedSubdomain}`} replace />
