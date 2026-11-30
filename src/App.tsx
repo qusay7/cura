@@ -14,6 +14,9 @@ const Login               = lazy(() => import('./pages/Login'))
 // ✅ نسخة on-premise فقط — صفحة عامة دوماً (حتى بلا دخول)، لأن التفعيل خطوة
 // تمهيدية قد تحدث قبل وجود أي مستخدم يسجّل دخول أصلاً
 const Activation          = lazy(() => import('./pages/Activation'))
+// ✅ نسخة on-premise فقط — شاشة إعداد أول عيادة (مرة واحدة فقط، الباك إند
+// يرفض إنشاء عيادة ثانية على نفس التثبيت — انظر PublicSignupController)
+const SetupClinic         = lazy(() => import('./pages/SetupClinic'))
 const Dashboard           = lazy(() => import('./pages/Dashboard'))
 const Patients            = lazy(() => import('./pages/Patients'))
 const Doctors             = lazy(() => import('./pages/Doctors'))
@@ -87,20 +90,31 @@ function RootRoute() {
   // الجذر بدل شاشة التفعيل أو تسجيل الدخول. مقيَّد بعلم البناء حتى لا يؤثر
   // على الـ prerendering الثابت لنسخة الويب (لا يوجد useEffect وقت SSR أصلاً،
   // لكن نتجنّب حتى الحالة الأولية "جارٍ التحميل" على صفحة تسويقية مُفهرَسة)
-  const [onPremStatus, setOnPremStatus] = useState<{ isActivated: boolean } | null | 'checking'>(
+  // ✅ 'checking' أثناء الفحص، null = ليست on-premise (أو فشل الفحص)، أو مسار
+  // الوجهة النهائي: /activate (غير مفعَّلة) → /setup (مفعَّلة، بلا عيادة بعد،
+  // أول تشغيل) → /login (مفعَّلة وفيها عيادة بالفعل)
+  const [onPremTarget, setOnPremTarget] = useState<string | null | 'checking'>(
     isOnPremBuild ? 'checking' : null
   )
 
   useEffect(() => {
     if (!isOnPremBuild) return
     api.get('/license/status')
-      .then(res => setOnPremStatus(res.data))
-      .catch(() => setOnPremStatus(null))
+      .then(async res => {
+        if (!res.data?.isActivated) { setOnPremTarget('/activate'); return }
+        try {
+          const existsRes = await api.get('/public/clinic-exists')
+          setOnPremTarget(existsRes.data?.exists ? '/login' : '/setup')
+        } catch {
+          setOnPremTarget('/login')
+        }
+      })
+      .catch(() => setOnPremTarget(null))
   }, [])
 
-  if (onPremStatus === 'checking') return <LoadingScreen fullScreen />
-  if (onPremStatus) {
-    return <Navigate to={onPremStatus.isActivated ? '/login' : '/activate'} replace />
+  if (onPremTarget === 'checking') return <LoadingScreen fullScreen />
+  if (onPremTarget) {
+    return <Navigate to={onPremTarget} replace />
   }
 
   if (!hasToken && savedSubdomain) {
@@ -138,6 +152,7 @@ function App() {
         {/* ── عام ── */}
        <Route path="/login/:subdomain?" element={<Login />} />
         <Route path="/activate" element={<Activation />} />
+        <Route path="/setup" element={<SetupClinic />} />
 
         {/* ── Dashboard ── */}
         <Route path="/dashboard" element={
