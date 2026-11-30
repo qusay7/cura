@@ -9,6 +9,12 @@ import { authService } from '../api/axios'
 import { showMessageBox } from '../utils/messageBox'
 import MessageBoxHost from '../components/MessageBoxHost'
 import { usePageMeta } from '../hooks/usePageMeta'
+
+// ✅ نسخة on-premise: عيادة واحدة فقط بلا مفهوم subdomain إطلاقاً — خطوة
+// إدخال "رابط العيادة" لا معنى لها هنا وتمنع الدخول نهائياً. الباك إند أصلاً
+// يتجاهل subdomain لو فاضي (AuthController.cs) فالقفز لخطوة الدخول مباشرة آمن تماماً
+const isOnPremBuild = import.meta.env.VITE_DEPLOYMENT_MODE === 'onprem'
+
 const translations = {
   en: {
     dir: 'ltr' as const,
@@ -270,7 +276,7 @@ export default function Login() {
   // تبقى نفسها بالتنقّل بين الصفحات بدل ما ترجع للافتراضي بكل مرة
   const [lang, setLangState]    = useState<Lang>(() => (localStorage.getItem('cura-lang') as Lang) || 'en')
   const setLang = (l: Lang) => { localStorage.setItem('cura-lang', l); setLangState(l) }
-  const [step, setStep]         = useState<'subdomain'|'login'>('subdomain')
+  const [step, setStep]         = useState<'subdomain'|'login'>(isOnPremBuild ? 'login' : 'subdomain')
   const [subdomain, setSubdomain] = useState('')
   const [clinicInfo, setClinicInfo] = useState<{ name:string; logo?:string; isAdmin:boolean } | null>(null)
   const [checkingSubdomain, setCheckingSubdomain] = useState(false)
@@ -700,13 +706,15 @@ if (data.role?.toLowerCase() === 'doctor') {
                   {loading ? <LoadingDots /> : t.btn}
                 </button>
 
-                {/* Back to subdomain */}
-                <button type="button" onClick={() => { setStep('subdomain'); setClinicInfo(null); navigate('/login', { replace:true }) }}
-                  style={{ width:'100%', background:'transparent', border:`1px solid ${BR}`, borderRadius:12, padding:'10px', fontSize:12, fontWeight:500, color:TM, cursor:'pointer', fontFamily:t.font, transition:'all 0.2s' }}
-                  onMouseEnter={e=>{ e.currentTarget.style.background=PS; e.currentTarget.style.color=P }}
-                  onMouseLeave={e=>{ e.currentTarget.style.background='transparent'; e.currentTarget.style.color=TM }}>
-                  {t.subdomainBack}
-                </button>
+                {/* Back to subdomain — irrelevant on-premise (single clinic, no subdomain concept) */}
+                {!isOnPremBuild && (
+                  <button type="button" onClick={() => { setStep('subdomain'); setClinicInfo(null); navigate('/login', { replace:true }) }}
+                    style={{ width:'100%', background:'transparent', border:`1px solid ${BR}`, borderRadius:12, padding:'10px', fontSize:12, fontWeight:500, color:TM, cursor:'pointer', fontFamily:t.font, transition:'all 0.2s' }}
+                    onMouseEnter={e=>{ e.currentTarget.style.background=PS; e.currentTarget.style.color=P }}
+                    onMouseLeave={e=>{ e.currentTarget.style.background='transparent'; e.currentTarget.style.color=TM }}>
+                    {t.subdomainBack}
+                  </button>
+                )}
 
                 {/* Trust */}
                 <div style={{ display:'flex', alignItems:'center', gap:12, margin:'16px 0 8px' }}>
