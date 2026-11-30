@@ -16,6 +16,16 @@ import { PRIMARY, PRIMARY_SOFT, TEXT_DARK, TEXT_MUTED, BORDER, CARD_BG } from '.
 import { formatTimeString, getCurrencySymbol } from '../utils/i18n'
 import { showMessageBox } from '../utils/messageBox'
 
+const PAGE_SIZE = 50
+
+type AppointmentsStats = {
+  totalCount: number
+  completedCount: number
+  remainingCount: number
+  cancelledCount: number
+  completedRevenue: number
+}
+
 const getStoredLang = (): 'ar' | 'en' =>
   (localStorage.getItem('cura-lang') as 'ar' | 'en') || 'en'
 
@@ -1018,14 +1028,35 @@ export default function Appointments() {
   const [loading, setLoading] = useState(true)
   const [filter, setFilter] = useState('today')
   const [statusFilter, setStatusFilter] = useState('all_status')
+  const [searchPatientInput, setSearchPatientInput] = useState('')
   const [searchPatient, setSearchPatient] = useState('')
+  const [searchDoctorInput, setSearchDoctorInput] = useState('')
   const [searchDoctor, setSearchDoctor] = useState('')
   const [searchDateFrom, setSearchDateFrom] = useState<Date | null>(null)
   const [searchDateTo, setSearchDateTo] = useState<Date | null>(null)
+  const [page, setPage] = useState(1)
+  const [totalCount, setTotalCount] = useState(0)
+  const [stats, setStats] = useState<AppointmentsStats | null>(null)
   const [lang, setLang] = useState<'ar' | 'en'>(getStoredLang())
   const [changingStatus, setChangingStatus] = useState<string | null>(null)
   const [now, setNow] = useState(new Date())
   const [toastError, setToastError] = useState('')
+
+  // ✅ أي تغيير بالفلاتر يرجّع لأول صفحة — إلا البحث النصي، المؤجَّل (debounce) بالأسفل
+  const changeFilter = (f: string) => { setFilter(f); setPage(1) }
+  const changeStatusFilter = (f: string) => { setStatusFilter(f); setPage(1) }
+  const changeSearchDateFrom = (d: Date | null) => { setSearchDateFrom(d); setPage(1) }
+  const changeSearchDateTo = (d: Date | null) => { setSearchDateTo(d); setPage(1) }
+
+  useEffect(() => {
+    const timer = setTimeout(() => { setSearchPatient(searchPatientInput); setPage(1) }, 400)
+    return () => clearTimeout(timer)
+  }, [searchPatientInput])
+
+  useEffect(() => {
+    const timer = setTimeout(() => { setSearchDoctor(searchDoctorInput); setPage(1) }, 400)
+    return () => clearTimeout(timer)
+  }, [searchDoctorInput])
 
   useEffect(() => {
     if (!toastError) return
@@ -1048,22 +1079,58 @@ export default function Appointments() {
     return () => window.removeEventListener('cura-lang-change', handleLangChange)
   }, [])
 
-  // ✅ آلية الأرشفة — بدون "من تاريخ" محدَّد، السيرفر يُرجع السنة الحالية
-  // فقط افتراضياً (بدل كل السجل التاريخي كما كان سابقاً). اختيار "من تاريخ"
-  // أقدم بحقل البحث الموجود يُعيد الجلب من السيرفر فعلياً بهذا المدى
-  // (كان فلترة على نفس المصفوفة المحمَّلة مسبقاً بالكامل فقط) — هذا ما يسمح
-  // بعرض "الأرشيف" (سنوات سابقة) دون أي عنصر واجهة جديد
+  // ✅ يدمج تبويب الفترة السريع (اليوم/القادم/الكل) مع مدى التاريخ المخصَّص
+  // المُختار بحقلي البحث (إن وُجد) بنفس منطق التقاطع (AND) القديم، لكن
+  // محسوباً هنا بدل تطبيقه بعد تحميل كل السجل — المصدر الحقيقي للبطء الذي
+  // لاحظناه بالاختبار (~27 ثانية تحت الحمل المتزامن، قائمة كاملة + فلترة بالمتصفح)
+  const resolveDateRange = (): { dateFrom?: string; dateTo?: string } => {
+    let from = searchDateFrom ? new Date(searchDateFrom) : null
+    let to = searchDateTo ? new Date(searchDateTo) : null
+    if (from) from.setHours(0, 0, 0, 0)
+    if (to) to.setHours(23, 59, 59, 999)
+
+    if (filter === 'today') {
+      const todayStart = new Date(); todayStart.setHours(0, 0, 0, 0)
+      const todayEnd = new Date(); todayEnd.setHours(23, 59, 59, 999)
+      from = from && from > todayStart ? from : todayStart
+      to = to && to < todayEnd ? to : todayEnd
+    } else if (filter === 'upcoming') {
+      const nowTime = new Date()
+      from = from && from > nowTime ? from : nowTime
+    }
+
+    return { dateFrom: from ? from.toISOString() : undefined, dateTo: to ? to.toISOString() : undefined }
+  }
+
+  // ✅ مُرقَّمة فعلياً بالسيرفر الآن (/appointments/paged) بدل تحميل كل مواعيد
+  // السنة الحالية دفعة وحدة والفلترة/البحث بالمتصفح
   const fetchAppointments = () => {
     setLoading(true)
     const startTime = Date.now()
-    const query = searchDateFrom ? `?dateFrom=${searchDateFrom.toISOString()}` : ''
-    api.get(`/appointments${query}`)
-      .then(res => setAppointments(Array.isArray(res.data) ? res.data : []))
+    const { dateFrom, dateTo } = resolveDateRange()
+    const params = {
+      page, pageSize: PAGE_SIZE,
+      status: statusFilter !== 'all_status' ? statusFilter : undefined,
+      search: searchPatient || undefined,
+      doctorName: searchDoctor || undefined,
+      dateFrom, dateTo,
+    }
+    const statsParams = { status: params.status, search: params.search, doctorName: params.doctorName, dateFrom, dateTo }
+
+    Promise.all([
+      api.get('/appointments/paged', { params }),
+      api.get('/appointments/stats', { params: statsParams }),
+    ])
+      .then(([pagedRes, statsRes]) => {
+        setAppointments(Array.isArray(pagedRes.data.items) ? pagedRes.data.items : [])
+        setTotalCount(pagedRes.data.totalCount || 0)
+        setStats(statsRes.data)
+      })
       .catch(() => navigate('/login'))
       .finally(() => { setTimeout(() => setLoading(false), Math.max(0, 800 - (Date.now() - startTime))) })
   }
 
-  useEffect(() => { fetchAppointments() }, [searchDateFrom])
+  useEffect(() => { fetchAppointments() }, [page, filter, statusFilter, searchPatient, searchDoctor, searchDateFrom, searchDateTo])
 
   const handleStatusChange = async (id: string, newStatus: string, e: React.MouseEvent) => {
     e.stopPropagation(); setChangingStatus(id)
@@ -1095,8 +1162,14 @@ export default function Appointments() {
     if (!payId || appointments.length === 0) return
     if (appointments.some(a => a.id === payId)) {
       setPaymentModal({ id: payId, mode: 'payLater' })
+      setSearchParams(prev => { prev.delete('pay'); return prev }, { replace: true })
+      return
     }
-    setSearchParams(prev => { prev.delete('pay'); return prev }, { replace: true })
+    // ✅ القائمة أصبحت مُرقَّمة — الموعد المطلوب قد لا يكون بالصفحة الحالية، نجيبه مباشرة
+    api.get(`/appointments/${payId}`)
+      .then(res => { setAppointments(prev => [res.data, ...prev]); setPaymentModal({ id: payId, mode: 'payLater' }) })
+      .catch(() => {})
+      .finally(() => setSearchParams(prev => { prev.delete('pay'); return prev }, { replace: true }))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [appointments])
 
@@ -1131,24 +1204,12 @@ export default function Appointments() {
     return '—'
   }
 
-  const getFilteredAppointments = () => {
-    const today = new Date().toDateString()
-    let filtered = appointments
-    switch (filter) {
-      case 'today':    filtered = filtered.filter(a => new Date(a.appointmentDate).toDateString() === today); break
-      case 'upcoming': filtered = filtered.filter(a => new Date(a.appointmentDate) > new Date() && a.status !== 'cancelled'); break
-    }
-    if (statusFilter !== 'all_status') filtered = filtered.filter(a => a.status === statusFilter)
-    if (searchPatient.trim()) { const term = searchPatient.toLowerCase(); filtered = filtered.filter(a => (a.patientName||'').toLowerCase().includes(term) || a.patientNumber?.toString().includes(term)) }
-    if (searchDoctor.trim())  { const term = searchDoctor.toLowerCase();  filtered = filtered.filter(a => getDoctorName(a).toLowerCase().includes(term)) }
-    if (searchDateFrom) { const from = new Date(searchDateFrom); from.setHours(0,0,0,0); filtered = filtered.filter(a => new Date(a.appointmentDate) >= from) }
-    if (searchDateTo)   { const to = new Date(searchDateTo); to.setHours(23,59,59,999); filtered = filtered.filter(a => new Date(a.appointmentDate) <= to) }
-    return filtered
-  }
-
   const t = { ...T[lang], riyal: getCurrencySymbol(lang) }; const isAr = lang === 'ar'
-  const filteredAppointments = getFilteredAppointments()
-  const hasActiveFilters = searchPatient || searchDoctor || searchDateFrom || searchDateTo || statusFilter !== 'all_status'
+  // ✅ الفلترة/البحث والترقيم أصبحت كلها بالسيرفر (/appointments/paged) — القائمة
+  // المحمَّلة هنا هي نتائج الصفحة الحالية جاهزة للعرض مباشرة
+  const filteredAppointments = appointments
+  const totalPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE))
+  const hasActiveFilters = searchPatientInput || searchDoctorInput || searchDateFrom || searchDateTo || statusFilter !== 'all_status'
 
   // ✅ إظهار/إخفاء الأعمدة
   const columnDefs: ColumnDef[] = [
@@ -1197,7 +1258,7 @@ export default function Appointments() {
             </div>
             <h2 style={{ fontFamily:"'DM Serif Display','Georgia',serif", fontSize:32, fontWeight:500, color:TEXT_DARK, margin:0, letterSpacing:'-0.3px' }}>{t.title}</h2>
             <p style={{ fontSize:14, color:TEXT_MUTED, marginTop:8 }}>
-              📊 {filteredAppointments.length} {t.appointments}
+              📊 {totalCount} {t.appointments}
               {filter!=='all' && ` (${filter==='today'?t.today:t.filterUpcoming})`}
               {hasActiveFilters && <span style={{ marginRight:8, fontSize:11, color:PRIMARY }}> • {t.searchResults}</span>}
             </p>
@@ -1214,9 +1275,9 @@ export default function Appointments() {
 
         {/* Filter Bar */}
         <div className="no-print">
-          <FilterBar currentFilter={filter} onFilterChange={setFilter} statusFilter={statusFilter} onStatusFilterChange={setStatusFilter}
-            searchPatient={searchPatient} onSearchPatientChange={setSearchPatient} searchDoctor={searchDoctor} onSearchDoctorChange={setSearchDoctor}
-            searchDateFrom={searchDateFrom} onSearchDateFromChange={setSearchDateFrom} searchDateTo={searchDateTo} onSearchDateToChange={setSearchDateTo} lang={lang} />
+          <FilterBar currentFilter={filter} onFilterChange={changeFilter} statusFilter={statusFilter} onStatusFilterChange={changeStatusFilter}
+            searchPatient={searchPatientInput} onSearchPatientChange={setSearchPatientInput} searchDoctor={searchDoctorInput} onSearchDoctorChange={setSearchDoctorInput}
+            searchDateFrom={searchDateFrom} onSearchDateFromChange={changeSearchDateFrom} searchDateTo={searchDateTo} onSearchDateToChange={changeSearchDateTo} lang={lang} />
         </div>
 
         {/* رسالة لا مواعيد */}
@@ -1261,7 +1322,7 @@ export default function Appointments() {
                         <span style={{ fontSize:48, opacity:0.5 }}>📅</span>
                         <p style={{ fontSize:14, color:TEXT_MUTED, marginTop:12 }}>{t.noAppointments}</p>
                         {hasActiveFilters ? (
-                          <button onClick={()=>{setFilter('all');setStatusFilter('all_status');setSearchPatient('');setSearchDoctor('');setSearchDateFrom(null);setSearchDateTo(null)}}
+                          <button onClick={()=>{setFilter('all');setStatusFilter('all_status');setSearchPatientInput('');setSearchPatient('');setSearchDoctorInput('');setSearchDoctor('');setSearchDateFrom(null);setSearchDateTo(null);setPage(1)}}
                             style={{ background:'none', border:'none', color:PRIMARY, fontSize:12, cursor:'pointer', marginTop:8, textDecoration:'underline' }}>
                             {t.clearAllFilters}
                           </button>
@@ -1445,16 +1506,33 @@ export default function Appointments() {
           </>
         )}
 
-        {/* الإحصائيات */}
-        {filteredAppointments.length>0 && (
+        {/* ترقيم الصفحات */}
+        {totalCount > 0 && (
+          <div className="no-print" style={{ display:'flex', justifyContent:'center', alignItems:'center', gap:12, marginTop:20 }}>
+            <button onClick={()=>setPage(p=>Math.max(1,p-1))} disabled={page<=1}
+              style={{ background:CARD_BG, border:`1px solid ${BORDER}`, borderRadius:10, padding:'8px 16px', fontSize:13, fontWeight:500, color:page<=1?TEXT_MUTED:TEXT_DARK, cursor:page<=1?'default':'pointer', opacity:page<=1?0.5:1 }}>
+              {isAr?'السابق':'Previous'}
+            </button>
+            <span style={{ fontSize:13, color:TEXT_MUTED }}>
+              {isAr?`صفحة ${page} من ${totalPages}`:`Page ${page} of ${totalPages}`}
+            </span>
+            <button onClick={()=>setPage(p=>Math.min(totalPages,p+1))} disabled={page>=totalPages}
+              style={{ background:CARD_BG, border:`1px solid ${BORDER}`, borderRadius:10, padding:'8px 16px', fontSize:13, fontWeight:500, color:page>=totalPages?TEXT_MUTED:TEXT_DARK, cursor:page>=totalPages?'default':'pointer', opacity:page>=totalPages?0.5:1 }}>
+              {isAr?'التالي':'Next'}
+            </button>
+          </div>
+        )}
+
+        {/* الإحصائيات — مجمَّعة بالسيرفر عن كل النتائج المطابقة، لا الصفحة الحالية فقط */}
+        {stats && stats.totalCount>0 && (
           <div style={{ display:'flex', gap:12, marginTop:20, flexWrap:'wrap' }}>
             {[
-              { icon:'📊', label:t.totalAppointments, value:filteredAppointments.length, bg:PRIMARY_SOFT, color:PRIMARY, border:BORDER },
-              { icon:'✔️', label:t.completedLabel, value:filteredAppointments.filter(a=>a.status==='completed').length, bg:'#E8F5E9', color:'#22C55E', border:'#86EFAC' },
-              { icon:'⏰', label:t.remainingLabel, value:filteredAppointments.filter(a=>a.status==='scheduled'||a.status==='confirmed').length, bg:'#FFF8E1', color:'#F59E0B', border:'#FCD34D' },
-              { icon:'✕',  label:t.cancelledLabel, value:filteredAppointments.filter(a=>a.status==='cancelled').length, bg:'#FFF5F5', color:'#EF4444', border:'#FCA5A5' },
+              { icon:'📊', label:t.totalAppointments, value:stats.totalCount, bg:PRIMARY_SOFT, color:PRIMARY, border:BORDER },
+              { icon:'✔️', label:t.completedLabel, value:stats.completedCount, bg:'#E8F5E9', color:'#22C55E', border:'#86EFAC' },
+              { icon:'⏰', label:t.remainingLabel, value:stats.remainingCount, bg:'#FFF8E1', color:'#F59E0B', border:'#FCD34D' },
+              { icon:'✕',  label:t.cancelledLabel, value:stats.cancelledCount, bg:'#FFF5F5', color:'#EF4444', border:'#FCA5A5' },
               ...(hasPermission('payments.view') ? [
-                { icon:'💰', label:t.revenueLabel, value:`${filteredAppointments.filter(a=>a.status==='completed').reduce((sum,a)=>sum+(Number(a.price)||0),0).toFixed(2)} ${t.riyal}`, bg:'#E8F0F0', color:PRIMARY, border:BORDER },
+                { icon:'💰', label:t.revenueLabel, value:`${stats.completedRevenue.toFixed(2)} ${t.riyal}`, bg:'#E8F0F0', color:PRIMARY, border:BORDER },
               ] : []),
             ].map((stat,i) => (
               <div key={i} style={{ flex:1, minWidth:120, display:'flex', flexDirection:'column', alignItems:'center', padding:'16px 12px', borderRadius:16, background:stat.bg, border:`1px solid ${stat.border}` }}>
