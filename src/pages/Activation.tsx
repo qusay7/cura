@@ -86,7 +86,9 @@ export default function Activation() {
                 <strong>{t.needsRestartTitle}:</strong> {t.restartNeeded}
               </div>
             ) : (
-              <button onClick={() => navigate('/login')} style={buttonStyle}>{t.goToApp}</button>
+              // ✅ الجذر (RootRoute بـ App.tsx) هو من يقرر الوجهة الفعلية —
+              // شاشة إعداد أول عيادة لو لم تُنشأ بعد، وإلا تسجيل الدخول
+              <button onClick={() => navigate('/')} style={buttonStyle}>{t.goToApp}</button>
             )}
           </>
         ) : (

@@ -125,6 +125,10 @@ const T = {
   },
 }
 
+const PAGE_SIZE = 50
+
+type PatientsStats = { totalCount: number; maleCount: number; femaleCount: number; avgAge: number | null }
+
 // ─── Loading Screen with ECG ─────────────────────────────────────────────────
 const PatientsLoadingScreen = ({ msg, subMsg }: { msg: string; subMsg: string }) => (
   <div style={{
@@ -308,7 +312,11 @@ export default function Patients() {
   const navigate = useNavigate()
   const [patients, setPatients] = useState<Patient[]>([])
   const [loading, setLoading] = useState(true)
+  const [searchInput, setSearchInput] = useState('')
   const [search, setSearch] = useState('')
+  const [page, setPage] = useState(1)
+  const [totalCount, setTotalCount] = useState(0)
+  const [stats, setStats] = useState<PatientsStats | null>(null)
   const [lang, setLang] = useState<'ar' | 'en'>(getStoredLang())
 
   // Inject global styles
@@ -328,13 +336,33 @@ export default function Patients() {
     return () => window.removeEventListener('cura-lang-change', handleLangChange)
   }, [])
 
-  // Fetch patients
+  // ✅ بحث مؤجَّل (debounce) — نرسل الطلب للسيرفر بعد توقف الكتابة 400ms
+  // بدل طلب جديد بكل حرف، ونرجع لأول صفحة كلما تغيّر نص البحث
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setSearch(searchInput)
+      setPage(1)
+    }, 400)
+    return () => clearTimeout(timer)
+  }, [searchInput])
+
+  // ✅ القائمة الرئيسية الآن مُرقَّمة فعلياً بالسيرفر (/patients/paged) بدل
+  // تحميل كل المرضى دفعة وحدة — كانت هذه أبطأ نقطة بالنظام تحت الحمل المتزامن
   const fetchPatients = () => {
     const startTime = Date.now()
     const minLoadingTime = 800
 
-    api.get('/patients')
-      .then(res => setPatients(res.data))
+    const params = { page, pageSize: PAGE_SIZE, search: search || undefined }
+
+    Promise.all([
+      api.get('/patients/paged', { params }),
+      api.get('/patients/stats', { params: { search: search || undefined } }),
+    ])
+      .then(([pagedRes, statsRes]) => {
+        setPatients(pagedRes.data.items)
+        setTotalCount(pagedRes.data.totalCount)
+        setStats(statsRes.data)
+      })
       .catch(() => navigate('/login'))
       .finally(() => {
         const elapsed = Date.now() - startTime
@@ -348,15 +376,10 @@ export default function Patients() {
 
   useEffect(() => {
     fetchPatients()
-  }, [])
+  }, [page, search])
 
-  // Filter patients
-  const filteredPatients = patients.filter(patient =>
-    patient.fullName.toLowerCase().includes(search.toLowerCase()) ||
-    patient.patientNumber.toString().includes(search) ||
-    (patient.phone && patient.phone.includes(search)) ||
-    (patient.nationalId && patient.nationalId.includes(search))
-  )
+  const filteredPatients = patients
+  const totalPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE))
 
   const t = T[lang]
   const isAr = lang === 'ar'
@@ -454,7 +477,7 @@ export default function Patients() {
               color: TEXT_MUTED,
               marginTop: 8,
             }}>
-              👥 {filteredPatients.length} {t.totalPatients}
+              👥 {totalCount} {t.totalPatients}
               {search && ` (${t.activePatients || ''})`}
             </p>
           </div>
@@ -497,8 +520,8 @@ export default function Patients() {
           <div style={{ position: 'relative' }}>
             <input
               type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              value={searchInput}
+              onChange={(e) => setSearchInput(e.target.value)}
               placeholder={t.searchPlaceholder}
               className="search-input"
               style={{
@@ -524,9 +547,9 @@ export default function Patients() {
             }}>
               🔍
             </span>
-            {search && (
+            {searchInput && (
               <button
-                onClick={() => setSearch('')}
+                onClick={() => setSearchInput('')}
                 style={{
                   position: 'absolute',
                   top: '50%',
@@ -595,7 +618,7 @@ export default function Patients() {
                       </p>
                       {search ? (
                         <button
-                          onClick={() => setSearch('')}
+                          onClick={() => setSearchInput('')}
                           style={{
                             background: 'none',
                             border: 'none',
@@ -687,8 +710,45 @@ export default function Patients() {
           </div>
         </div>
 
+        {/* ── Pagination ── */}
+        {totalCount > 0 && (
+          <div className="no-print" style={{
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            gap: 12,
+            marginTop: 20,
+          }}>
+            <button
+              onClick={() => setPage(p => Math.max(1, p - 1))}
+              disabled={page <= 1}
+              style={{
+                background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10,
+                padding: '8px 16px', fontSize: 13, fontWeight: 500, color: page <= 1 ? TEXT_MUTED : TEXT_DARK,
+                cursor: page <= 1 ? 'default' : 'pointer', opacity: page <= 1 ? 0.5 : 1,
+              }}
+            >
+              {isAr ? 'السابق' : 'Previous'}
+            </button>
+            <span style={{ fontSize: 13, color: TEXT_MUTED }}>
+              {isAr ? `صفحة ${page} من ${totalPages}` : `Page ${page} of ${totalPages}`}
+            </span>
+            <button
+              onClick={() => setPage(p => Math.min(totalPages, p + 1))}
+              disabled={page >= totalPages}
+              style={{
+                background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10,
+                padding: '8px 16px', fontSize: 13, fontWeight: 500, color: page >= totalPages ? TEXT_MUTED : TEXT_DARK,
+                cursor: page >= totalPages ? 'default' : 'pointer', opacity: page >= totalPages ? 0.5 : 1,
+              }}
+            >
+              {isAr ? 'التالي' : 'Next'}
+            </button>
+          </div>
+        )}
+
         {/* ── Summary Stats ── */}
-        {filteredPatients.length > 0 && (
+        {stats && stats.totalCount > 0 && (
           <div style={{
             display: 'flex',
             gap: 16,
@@ -705,7 +765,7 @@ export default function Patients() {
                 {t.totalPatients}:
               </span>
               <span style={{ fontSize: 14, fontWeight: 600, color: PRIMARY }}>
-                {filteredPatients.length}
+                {stats.totalCount}
               </span>
             </div>
             <div style={{ width: 1, background: BORDER }} />
@@ -715,7 +775,7 @@ export default function Patients() {
                 {t.male}:
               </span>
               <span style={{ fontSize: 14, fontWeight: 600, color: PRIMARY }}>
-                {filteredPatients.filter(p => p.gender === 'male' || p.gender === 'ذكر').length}
+                {stats.maleCount}
               </span>
             </div>
             <div style={{ width: 1, background: BORDER }} />
@@ -725,7 +785,7 @@ export default function Patients() {
                 {t.female}:
               </span>
               <span style={{ fontSize: 14, fontWeight: 600, color: PRIMARY }}>
-                {filteredPatients.filter(p => p.gender === 'female' || p.gender === 'أنثى').length}
+                {stats.femaleCount}
               </span>
             </div>
             <div style={{ width: 1, background: BORDER }} />
@@ -735,14 +795,7 @@ export default function Patients() {
                 {isAr ? 'متوسط العمر' : 'Avg Age'}:
               </span>
               <span style={{ fontSize: 14, fontWeight: 600, color: PRIMARY }}>
-                {(() => {
-                  const ages = filteredPatients
-                    .map(p => calculateAge(p.dateOfBirth))
-                    .filter((age): age is number => age !== null)
-                  if (ages.length === 0) return '—'
-                  const avg = ages.reduce((a, b) => a + b, 0) / ages.length
-                  return `${Math.round(avg)} ${t.yearsOld}`
-                })()}
+                {stats.avgAge !== null ? `${stats.avgAge} ${t.yearsOld}` : '—'}
               </span>
             </div>
           </div>
