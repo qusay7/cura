@@ -21,7 +21,7 @@ const globalCss = `
   padding: 12px 16px; border: 1px solid #DCE5E5; border-radius: 14px;
   font-size: 14px; font-family: inherit; color: #2C3E3F; background: #FFFFFF; transition: all 0.2s ease;
 }
-.form-input:focus { outline: none; border-color: #497072; box-shadow: 0 0 0 3px rgba(91, 140, 143, 0.1); }
+.form-input:focus { outline: none; border-color: #497072; box-shadow: 0 0 0 3px rgba(73, 112, 114, 0.1); }
 .table-container { background: #FFFFFF; border-radius: 24px; border: 1px solid #DCE5E5; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.02); }
 .clinics-table { width: 100%; border-collapse: collapse; }
 .clinics-table th { padding: 14px 16px; text-align: right; font-size: 12px; font-weight: 600; color: #556E70; background: #F8FAFA; border-bottom: 1px solid #DCE5E5; text-transform: uppercase; letter-spacing: 0.5px; }

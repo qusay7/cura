@@ -61,7 +61,7 @@ const globalCss = `
 .form-input:focus {
   outline: none;
   border-color: #497072;
-  box-shadow: 0 0 0 3px rgba(91, 140, 143, 0.1);
+  box-shadow: 0 0 0 3px rgba(73, 112, 114, 0.1);
 }
 
 .form-textarea {
@@ -81,7 +81,7 @@ const globalCss = `
 .form-textarea:focus {
   outline: none;
   border-color: #497072;
-  box-shadow: 0 0 0 3px rgba(91, 140, 143, 0.1);
+  box-shadow: 0 0 0 3px rgba(73, 112, 114, 0.1);
 }
 
 /* Featured toggle row */
@@ -312,7 +312,7 @@ const globalCss = `
 .btn-edit {
   flex: 1;
   background: #E8F0F0;
-  border: 1px solid rgba(91, 140, 143, 0.3);
+  border: 1px solid rgba(73, 112, 114, 0.3);
   border-radius: 12px;
   padding: 10px;
   font-size: 12px;
@@ -378,7 +378,7 @@ const globalCss = `
 .btn-primary:hover {
   background: #4A7679;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(91, 140, 143, 0.2);
+  box-shadow: 0 4px 12px rgba(73, 112, 114, 0.2);
 }
 
 .btn-secondary {

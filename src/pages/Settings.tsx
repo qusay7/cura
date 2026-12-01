@@ -57,7 +57,7 @@ const globalCss = `
 .tab-btn.active {
   background: linear-gradient(135deg, #497072 0%, #4A7679 100%);
   color: white;
-  box-shadow: 0 4px 12px rgba(91, 140, 143, 0.2);
+  box-shadow: 0 4px 12px rgba(73, 112, 114, 0.2);
 }
 
 .tab-btn:not(.active) {
@@ -123,7 +123,7 @@ const globalCss = `
 .form-input:focus, .form-textarea:focus, .form-select:focus {
   outline: none;
   border-color: #497072;
-  box-shadow: 0 0 0 3px rgba(91, 140, 143, 0.1);
+  box-shadow: 0 0 0 3px rgba(73, 112, 114, 0.1);
 }
 
 .form-textarea {
@@ -263,7 +263,7 @@ const globalCss = `
 .btn-primary:hover:not(:disabled) {
   background: #4A7679;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(91, 140, 143, 0.2);
+  box-shadow: 0 4px 12px rgba(73, 112, 114, 0.2);
 }
 
 .btn-primary:disabled {

@@ -645,16 +645,12 @@ export default function EditDoctor() {
             {/* خطأ */}
             {/* أزرار */}
             <div className="action-row" style={{ display: 'flex', gap: 12, marginTop: 20 }}>
-              <button type="submit" disabled={saving}
-                style={{ flex: 1, background: PRIMARY, color: '#FFF', border: 'none', borderRadius: 12, padding: '12px', fontSize: 14, fontWeight: 600, cursor: saving ? 'not-allowed' : 'pointer', opacity: saving ? 0.7 : 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, transition: 'all 0.2s ease', fontFamily: isAr ? "'Cairo',sans-serif" : "'Inter',sans-serif" }}
-                onMouseEnter={e => { if (!saving) e.currentTarget.style.background = '#4A7679' }}
-                onMouseLeave={e => { if (!saving) e.currentTarget.style.background = PRIMARY }}>
+              <button type="submit" disabled={saving} className="btn-primary"
+                style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, fontFamily: isAr ? "'Cairo',sans-serif" : "'Inter',sans-serif" }}>
                 {saving ? <><span style={{ width: 14, height: 14, borderRadius: '50%', border: '2px solid rgba(255,255,255,0.3)', borderTopColor: '#FFF', animation: 'spin 0.8s linear infinite' }} />{t.saving}</> : t.save}
               </button>
-              <button type="button" onClick={() => navigate('/doctors')}
-                style={{ padding: '12px 24px', background: 'transparent', border: `1px solid ${BORDER}`, borderRadius: 12, fontSize: 14, fontWeight: 500, color: TEXT_MUTED, cursor: 'pointer', transition: 'all 0.2s ease' }}
-                onMouseEnter={e => e.currentTarget.style.background = PRIMARY_SOFT}
-                onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
+              <button type="button" onClick={() => navigate('/doctors')} className="btn-secondary"
+                style={{ padding: '12px 24px' }}>
                 {t.cancel}
               </button>
             </div>

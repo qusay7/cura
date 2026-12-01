@@ -23,15 +23,15 @@ const globalCss = `
   to { opacity: 1; transform: scale(1); }
 }
 @keyframes pulse-gentle {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(91, 140, 143, 0.4); }
-  50% { box-shadow: 0 0 0 8px rgba(91, 140, 143, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(73, 112, 114, 0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(73, 112, 114, 0); }
 }
 
 .quick-visit-shell { animation: fade-up 0.4s ease; }
 .form-section { animation: slide-in 0.3s ease both; }
 .form-input:focus, .form-select:focus, .form-textarea:focus {
   border-color: #497072 !important;
-  box-shadow: 0 0 0 3px rgba(91, 140, 143, 0.1) !important;
+  box-shadow: 0 0 0 3px rgba(73, 112, 114, 0.1) !important;
   outline: none;
 }
 
@@ -48,7 +48,7 @@ const globalCss = `
 
 .patient-info-card:hover {
   border-color: #497072;
-  box-shadow: 0 4px 12px rgba(91, 140, 143, 0.1);
+  box-shadow: 0 4px 12px rgba(73, 112, 114, 0.1);
 }
 
 .patient-info-grid {
@@ -114,7 +114,7 @@ const globalCss = `
 
 .calendar-container:hover {
   border-color: #497072;
-  box-shadow: 0 4px 12px rgba(91, 140, 143, 0.1);
+  box-shadow: 0 4px 12px rgba(73, 112, 114, 0.1);
 }
 
 /* Fix for calendar internal styling */
@@ -212,7 +212,7 @@ const globalCss = `
 .calendar-container .rbc-event:hover {
   background: #4A7679;
   transform: scale(1.02);
-  box-shadow: 0 2px 8px rgba(91, 140, 143, 0.3);
+  box-shadow: 0 2px 8px rgba(73, 112, 114, 0.3);
 }
 
 .calendar-container .rbc-event-content {
@@ -785,13 +785,8 @@ export default function QuickVisit() {
                 type="button"
                 onClick={handleSearch}
                 disabled={searching}
-                style={{ 
-                  padding: '12px 24px', background: PRIMARY, color: 'white', 
-                  border: 'none', borderRadius: 12, cursor: 'pointer', fontWeight: 600,
-                  transition: 'all 0.2s ease'
-                }}
-                onMouseEnter={(e) => e.currentTarget.style.background = PRIMARY_DARK}
-                onMouseLeave={(e) => e.currentTarget.style.background = PRIMARY}
+                className="btn-primary"
+                style={{ padding: '12px 24px' }}
               >
                 {searching ? '...' : t.search}
               </button>
@@ -1163,18 +1158,11 @@ export default function QuickVisit() {
           {/* Action Buttons */}
           {(selectedPatient || isNewPatient) && (
             <div className="action-buttons" style={{ display: 'flex', gap: 12, marginTop: 24 }}>
-              <button 
-                type="submit" 
-                disabled={loading || !visitForm.appointmentDate || !isDoctorSelected} 
-                style={{ 
-                  flex: 1, background: PRIMARY, color: 'white', border: 'none', borderRadius: 12, 
-                  padding: '14px', fontSize: 14, fontWeight: 600, 
-                  cursor: (loading || !visitForm.appointmentDate || !isDoctorSelected) ? 'not-allowed' : 'pointer', 
-                  opacity: (loading || !visitForm.appointmentDate || !isDoctorSelected) ? 0.6 : 1,
-                  transition: 'all 0.2s ease', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8
-                }}
-                onMouseEnter={(e) => { if (!loading && visitForm.appointmentDate && isDoctorSelected) e.currentTarget.style.background = PRIMARY_DARK }}
-                onMouseLeave={(e) => { if (!loading && visitForm.appointmentDate && isDoctorSelected) e.currentTarget.style.background = PRIMARY }}
+              <button
+                type="submit"
+                disabled={loading || !visitForm.appointmentDate || !isDoctorSelected}
+                className="btn-primary"
+                style={{ flex: 1, padding: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}
               >
                 {loading ? (
                   <>

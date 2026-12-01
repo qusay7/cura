@@ -232,24 +232,11 @@ export default function EditUser() {
 
             {/* أزرار */}
             <div style={{ display: 'flex', gap: 12 }}>
-              <button type="submit" disabled={loading} style={{
-                flex: 1, background: PRIMARY, color: '#FFFFFF', border: 'none',
-                borderRadius: 12, padding: '12px', fontSize: 14, fontWeight: 600,
-                cursor: loading ? 'not-allowed' : 'pointer', opacity: loading ? 0.7 : 1,
-                transition: 'all 0.2s ease',
-              }}
-                onMouseEnter={e => { if (!loading) e.currentTarget.style.background = '#4A7679' }}
-                onMouseLeave={e => { if (!loading) e.currentTarget.style.background = PRIMARY }}>
+              <button type="submit" disabled={loading} className="btn-primary" style={{ flex: 1 }}>
                 {loading ? (isAr ? 'جارٍ الحفظ...' : 'Saving...') : (isAr ? 'حفظ التعديلات' : 'Save Changes')}
               </button>
-              <button type="button" onClick={() => navigate(-1)} style={{
-                padding: '12px 24px', background: 'transparent',
-                border: `1px solid ${BORDER}`, borderRadius: 12,
-                fontSize: 14, color: TEXT_MUTED, cursor: 'pointer',
-                transition: 'all 0.2s ease',
-              }}
-                onMouseEnter={e => e.currentTarget.style.background = PRIMARY_SOFT}
-                onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
+              <button type="button" onClick={() => navigate(-1)} className="btn-secondary"
+                style={{ padding: '12px 24px', fontWeight: 'normal' }}>
                 {isAr ? 'إلغاء' : 'Cancel'}
               </button>
             </div>

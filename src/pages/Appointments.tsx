@@ -1329,9 +1329,8 @@ export default function Appointments() {
             <h3 style={{ fontSize:18, fontWeight:600, color:TEXT_DARK, marginTop:16, marginBottom:8 }}>{t.noAppointmentsToday}</h3>
             <p style={{ fontSize:13, color:TEXT_MUTED, marginBottom:20 }}>{t.noAppointmentsTodayHint}</p>
             {hasPermission('appointments.create') && (
-              <button onClick={()=>navigate('/appointments/add')}
-                style={{ background:PRIMARY, color:'#FFFFFF', border:'none', borderRadius:12, padding:'10px 24px', fontSize:13, fontWeight:500, cursor:'pointer', display:'inline-flex', alignItems:'center', gap:8 }}
-                onMouseEnter={e=>e.currentTarget.style.background=PRIMARY_DARK} onMouseLeave={e=>e.currentTarget.style.background=PRIMARY}>
+              <button onClick={()=>navigate('/appointments/add')} className="btn-primary"
+                style={{ padding:'10px 24px', fontSize:13, fontWeight:500, display:'inline-flex', alignItems:'center', gap:8 }}>
                 <span>+</span> {t.addAppointment}
               </button>
             )}

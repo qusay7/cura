@@ -66,10 +66,10 @@ describe('AppointmentCalendar', () => {
     // The 09:30 slot (the one that was clicked on the doctor calendar) is
     // pre-highlighted, so the user doesn't have to find and re-pick it.
     const slotButton = await screen.findByRole('button', { name: '09:30' })
-    await waitFor(() => expect(slotButton).toHaveStyle({ background: 'rgb(91, 140, 143)' }))
+    await waitFor(() => expect(slotButton).toHaveStyle({ background: 'rgb(73, 112, 114)' }))
 
     const otherSlot = screen.getByRole('button', { name: '09:00' })
-    expect(otherSlot).not.toHaveStyle({ background: 'rgb(91, 140, 143)' })
+    expect(otherSlot).not.toHaveStyle({ background: 'rgb(73, 112, 114)' })
   })
 
   it('lets the user pick a different slot after the initial one was pre-highlighted', async () => {
@@ -105,6 +105,6 @@ describe('AppointmentCalendar', () => {
     )
 
     const slot900 = await screen.findByRole('button', { name: '09:00' })
-    expect(slot900).not.toHaveStyle({ background: 'rgb(91, 140, 143)' })
+    expect(slot900).not.toHaveStyle({ background: 'rgb(73, 112, 114)' })
   })
 })

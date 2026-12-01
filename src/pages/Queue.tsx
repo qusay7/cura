@@ -202,7 +202,7 @@ const globalCss = `
 
 .patient-info-card:hover {
   border-color: #497072;
-  box-shadow: 0 4px 12px rgba(91, 140, 143, 0.1);
+  box-shadow: 0 4px 12px rgba(73, 112, 114, 0.1);
 }
 
 .patient-info-grid {
@@ -234,7 +234,7 @@ const globalCss = `
 
 .form-input:focus, .form-select:focus {
   border-color: #497072 !important;
-  box-shadow: 0 0 0 3px rgba(91, 140, 143, 0.1) !important;
+  box-shadow: 0 0 0 3px rgba(73, 112, 114, 0.1) !important;
   outline: none;
 }
 
@@ -632,13 +632,8 @@ export default function Queue() {
                     type="button"
                     onClick={handleSearch}
                     disabled={searching}
-                    style={{ 
-                      padding: '12px 24px', background: PRIMARY, color: 'white', 
-                      border: 'none', borderRadius: 12, cursor: 'pointer', fontWeight: 600,
-                      transition: 'all 0.2s ease'
-                    }}
-                    onMouseEnter={(e) => e.currentTarget.style.background = PRIMARY_DARK}
-                    onMouseLeave={(e) => e.currentTarget.style.background = PRIMARY}
+                    className="btn-primary"
+                    style={{ padding: '12px 24px' }}
                   >
                     {searching ? '...' : t.buttons.search}
                   </button>

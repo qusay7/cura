@@ -33,6 +33,58 @@
   100% { background-position: 200% 0; }
 }
 
+/* Shared primary/secondary form-submit button pair — the same visual recipe
+   (solid PRIMARY → darker on hover; outline → PRIMARY_SOFT fill on hover) was
+   reimplemented per-page via onMouseEnter/onMouseLeave JS handlers across
+   ~20 files. Centralizing it here also gives keyboard users a real
+   :focus-visible equivalent of the hover state, which the JS handlers never
+   provided. Colors mirror src/styles/theme.ts (PRIMARY/PRIMARY_SOFT/BORDER/
+   TEXT_MUTED) plus the page-local PRIMARY_DARK ('#4A7679', already identical
+   across every page that defines it) — keep in sync if those ever change. */
+.btn-primary {
+  background: #497072;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.btn-primary:not(:disabled):hover,
+.btn-primary:not(:disabled):focus-visible {
+  background: #4A7679;
+}
+.btn-primary:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+.btn-primary:focus-visible {
+  outline: 2px solid #497072;
+  outline-offset: 2px;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: #556E70;
+  border: 1px solid #DCE5E5;
+  border-radius: 12px;
+  padding: 12px 32px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
+  background: #E8F0F0;
+}
+.btn-secondary:focus-visible {
+  outline: 2px solid #497072;
+  outline-offset: 2px;
+}
+
 /* Respect the OS-level "reduce motion" setting everywhere — animations and
    transitions are defined per-page (inline styles, injected <style> tags,
    this file), so a single global override here is far simpler and more

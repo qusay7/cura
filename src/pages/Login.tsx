@@ -587,10 +587,8 @@ if (data.role?.toLowerCase() === 'doctor') {
                   )}
                 </div>
 
-                <button type="submit" disabled={checkingSubdomain || !subdomain.trim()}
-                  style={{ width:'100%', background:P, color:'#FFF', border:'none', borderRadius:12, padding:'13px', fontSize:14, fontWeight:600, fontFamily:t.font, cursor:(checkingSubdomain||!subdomain.trim())?'not-allowed':'pointer', opacity:(checkingSubdomain||!subdomain.trim())?0.6:1, transition:'all 0.2s ease', display:'flex', alignItems:'center', justifyContent:'center', gap:8 }}
-                  onMouseEnter={e=>{ if(!checkingSubdomain&&subdomain.trim()) e.currentTarget.style.background=PD }}
-                  onMouseLeave={e=>{ e.currentTarget.style.background=P }}>
+                <button type="submit" disabled={checkingSubdomain || !subdomain.trim()} className="btn-primary"
+                  style={{ width:'100%', padding:'13px', fontFamily:t.font, opacity:(checkingSubdomain||!subdomain.trim())?0.6:1, display:'flex', alignItems:'center', justifyContent:'center', gap:8 }}>
                   {checkingSubdomain ? <><LoadingDots /></> : t.subdomainBtn}
                 </button>
 
