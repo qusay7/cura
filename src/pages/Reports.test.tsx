@@ -182,6 +182,8 @@ describe('Reports', () => {
   })
 
   it('triggers the print dialog from the export bar', async () => {
+    // The export bar (Print/PDF, Export Excel, CSV) is gated by reports.export.
+    localStorage.setItem('permissions', JSON.stringify(['reports.export']))
     mockReportsGets()
     const user = userEvent.setup()
     renderReports()

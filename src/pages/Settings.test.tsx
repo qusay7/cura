@@ -125,6 +125,8 @@ describe('Settings', () => {
 
   it('saves clinic info', async () => {
     localStorage.setItem('user', JSON.stringify({ clinicId: 'clinic-1', fullName: 'Sara' }))
+    // Saving clinic info (and the button itself) is gated by settings.edit.
+    localStorage.setItem('permissions', JSON.stringify(['settings.edit']))
     mockSettingsGets()
     mockedApi.put.mockResolvedValueOnce({ data: {} })
     const user = userEvent.setup()

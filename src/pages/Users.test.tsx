@@ -21,6 +21,21 @@ const mockedApi = vi.mocked(api, true)
 // fast the API resolves, so the loading screen needs a generous wait.
 const LOADING_TIMEOUT = { timeout: 2000 }
 
+// Users.tsx renders <PrintHeader>, which fires its own background
+// GET /clinics/letterhead on mount. mockResolvedValueOnce queues by call
+// order, not URL, so that second call used to fall through to the bare
+// vi.fn() default (undefined), and undefined.then(...) threw synchronously.
+// Route by URL instead so call order no longer matters.
+function mockUsersGet(usersResult: unknown[] | Error) {
+  mockedApi.get.mockImplementation((url: string) => {
+    if (url === '/clinics/letterhead') return Promise.resolve({ data: {} })
+    if (url === '/users' || url.startsWith('/users/clinic/')) {
+      return usersResult instanceof Error ? Promise.reject(usersResult) : Promise.resolve({ data: usersResult })
+    }
+    return Promise.reject(new Error(`unexpected GET ${url}`))
+  })
+}
+
 const userItem = (overrides: Partial<Record<string, unknown>> = {}) => ({
   id: 'user-1',
   fullName: 'Sara Ahmad',
@@ -52,21 +67,21 @@ describe('Users', () => {
 
   it('fetches clinic-scoped users when the logged-in user has a clinicId', async () => {
     localStorage.setItem('user', JSON.stringify({ clinicId: 'clinic-1' }))
-    mockedApi.get.mockResolvedValueOnce({ data: [] })
+    mockUsersGet([])
     renderUsers()
 
     await waitFor(() => expect(mockedApi.get).toHaveBeenCalledWith('/users/clinic/clinic-1'))
   })
 
   it('fetches all users when the logged-in user has no clinicId', async () => {
-    mockedApi.get.mockResolvedValueOnce({ data: [] })
+    mockUsersGet([])
     renderUsers()
 
     await waitFor(() => expect(mockedApi.get).toHaveBeenCalledWith('/users'))
   })
 
   it('redirects to /login when the users list fails to load', async () => {
-    mockedApi.get.mockRejectedValueOnce(new Error('unauthorized'))
+    mockUsersGet(new Error('unauthorized'))
     renderUsers()
 
     expect(await screen.findByText('login page', undefined, LOADING_TIMEOUT)).toBeInTheDocument()
@@ -74,7 +89,7 @@ describe('Users', () => {
 
   it('lists a user with their role label and active status, hiding Add User without permission', async () => {
     localStorage.setItem('permissions', JSON.stringify([]))
-    mockedApi.get.mockResolvedValueOnce({ data: [userItem()] })
+    mockUsersGet([userItem()])
     renderUsers()
 
     const name = await screen.findByText('Sara Ahmad', undefined, LOADING_TIMEOUT)
@@ -87,16 +102,19 @@ describe('Users', () => {
 
   it('shows the Add User button when the user has permission', async () => {
     localStorage.setItem('permissions', JSON.stringify(['users.create']))
-    mockedApi.get.mockResolvedValueOnce({ data: [] })
+    mockUsersGet([])
     renderUsers()
 
     await screen.findByText('No users found', undefined, LOADING_TIMEOUT)
-    expect(screen.getByRole('button', { name: /add user/i })).toBeInTheDocument()
+    // The header "+ Add User" button and the empty-state "+ Add User" button
+    // both render when the list is empty and the permission is granted —
+    // getAllByRole instead of getByRole, same as Patients.test.tsx.
+    expect(screen.getAllByRole('button', { name: /add user/i }).length).toBeGreaterThan(0)
   })
 
   it('hides the per-user toggle button for roles the backend would reject', async () => {
     localStorage.setItem('user', JSON.stringify({ role: 'Doctor' }))
-    mockedApi.get.mockResolvedValueOnce({ data: [userItem()] })
+    mockUsersGet([userItem()])
     renderUsers()
 
     await screen.findByText('Sara Ahmad', undefined, LOADING_TIMEOUT)
@@ -105,7 +123,8 @@ describe('Users', () => {
 
   it("toggles a user's active status", async () => {
     localStorage.setItem('user', JSON.stringify({ role: 'ClinicAdmin' }))
-    mockedApi.get.mockResolvedValueOnce({ data: [userItem({ isActive: true })] })
+    localStorage.setItem('permissions', JSON.stringify(['users.toggle']))
+    mockUsersGet([userItem({ isActive: true })])
     mockedApi.patch.mockResolvedValueOnce({ data: {} })
     const user = userEvent.setup()
     renderUsers()
@@ -119,7 +138,8 @@ describe('Users', () => {
 
   it('shows an inline error toast when toggling a user fails', async () => {
     localStorage.setItem('user', JSON.stringify({ role: 'ClinicAdmin' }))
-    mockedApi.get.mockResolvedValueOnce({ data: [userItem()] })
+    localStorage.setItem('permissions', JSON.stringify(['users.toggle']))
+    mockUsersGet([userItem()])
     mockedApi.patch.mockRejectedValueOnce(new Error('server error'))
     const user = userEvent.setup()
     renderUsers()
@@ -131,9 +151,7 @@ describe('Users', () => {
   })
 
   it('filters the list by name or email as the user types', async () => {
-    mockedApi.get.mockResolvedValueOnce({
-      data: [userItem(), userItem({ id: 'user-2', fullName: 'Omar Khalil', email: 'omar@example.com' })],
-    })
+    mockUsersGet([userItem(), userItem({ id: 'user-2', fullName: 'Omar Khalil', email: 'omar@example.com' })])
     const user = userEvent.setup()
     renderUsers()
     await screen.findByText('Sara Ahmad', undefined, LOADING_TIMEOUT)
@@ -145,9 +163,7 @@ describe('Users', () => {
   })
 
   it('filters the list by role', async () => {
-    mockedApi.get.mockResolvedValueOnce({
-      data: [userItem(), userItem({ id: 'user-2', fullName: 'Omar Khalil', role: 'Doctor' })],
-    })
+    mockUsersGet([userItem(), userItem({ id: 'user-2', fullName: 'Omar Khalil', role: 'Doctor' })])
     const user = userEvent.setup()
     renderUsers()
     await screen.findByText('Sara Ahmad', undefined, LOADING_TIMEOUT)

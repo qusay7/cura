@@ -10,6 +10,13 @@ vi.mock('../../api/axios', () => ({
   default: { get: vi.fn(), post: vi.fn(), patch: vi.fn() },
 }))
 
+// Admin passwords are now a real random value (not derivable from the
+// subdomain, unlike the old {subDomain}@123 pattern) — mock it for a
+// deterministic value to assert against.
+vi.mock('../../utils/password', () => ({
+  generateRandomPassword: () => 'aDyi9vkQSUKk',
+}))
+
 const mockedApi = vi.mocked(api, true)
 
 const clinic = (overrides: Partial<Record<string, unknown>> = {}) => ({
@@ -49,7 +56,7 @@ function mockClinicsGets(overrides: Record<string, unknown> = {}) {
       return value instanceof Error ? Promise.reject(value) : Promise.resolve({ data: value })
     }
     if (url === '/clinics') return Promise.resolve({ data: [] })
-    if (url === '/plans') return Promise.resolve({ data: [] })
+    if (url === '/plans/admin') return Promise.resolve({ data: [] })
     if (url === '/subscriptions') return Promise.resolve({ data: [] })
     return Promise.reject(new Error(`unexpected GET ${url}`))
   })
@@ -112,7 +119,7 @@ describe('SuperAdminClinics', () => {
   })
 
   it('disables the save button until a subscription plan is selected', async () => {
-    mockClinicsGets({ '/plans': [activePlan()] })
+    mockClinicsGets({ '/plans/admin': [activePlan()] })
     const user = userEvent.setup()
     renderClinics()
     await screen.findByText('No clinics registered')
@@ -130,7 +137,7 @@ describe('SuperAdminClinics', () => {
   })
 
   it('creates a clinic, admin, subscription and default roles, then shows the generated credentials', async () => {
-    mockClinicsGets({ '/plans': [activePlan()] })
+    mockClinicsGets({ '/plans/admin': [activePlan()] })
     mockedApi.post.mockImplementation((url: string) => {
       if (url === '/clinics') return Promise.resolve({ data: { id: 'new-clinic-id' } })
       return Promise.resolve({ data: {} })
@@ -169,7 +176,7 @@ describe('SuperAdminClinics', () => {
   // a slow admin could lose it after 12s. It now stays until dismissed and
   // has a copy-to-clipboard button.
   it('copies the generated credentials to the clipboard', async () => {
-    mockClinicsGets({ '/plans': [activePlan()] })
+    mockClinicsGets({ '/plans/admin': [activePlan()] })
     mockedApi.post.mockImplementation((url: string) => {
       if (url === '/clinics') return Promise.resolve({ data: { id: 'new-clinic-id' } })
       return Promise.resolve({ data: {} })
@@ -189,7 +196,10 @@ describe('SuperAdminClinics', () => {
     await user.click(screen.getByRole('button', { name: /save clinic/i }))
 
     await user.click(await screen.findByRole('button', { name: /copy/i }))
-    expect(writeText).toHaveBeenCalledWith('Username: testclinic\nPassword: testclinic@123')
+    // Format is now "<role> — Username: <u> / Password: <p>" (one line per
+    // created account), and the password is a real random value (mocked
+    // above), not the old, guessable {subDomain}@123 pattern.
+    expect(writeText).toHaveBeenCalledWith('Main Admin — Username: testclinic / Password: aDyi9vkQSUKk')
     expect(await screen.findByRole('button', { name: /copied/i })).toBeInTheDocument()
   })
 

@@ -30,6 +30,35 @@ function todayAt(hour: number, minute: number) {
   return `${y}-${m}-${day}T${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`
 }
 
+// ✅ القائمة الآن مُرقَّمة فعلياً بالسيرفر (/appointments/paged +
+// /appointments/stats) بدل /appointments القديم اللي يرجّع كل المواعيد
+// دفعة وحدة، والصفحة تعرض <PrintHeader> اللي يستدعي GET /clinics/letterhead
+// بشكل مستقل أيضاً — نفرّق دوماً بالرابط بدل الاعتماد على ترتيب النداءات.
+function mockAppointmentsGet(appointmentsResult: Appointment[] | Error) {
+  mockedApi.get.mockImplementation((url: string) => {
+    if (url === '/clinics/letterhead') return Promise.resolve({ data: {} })
+    if (appointmentsResult instanceof Error) {
+      if (url === '/appointments/paged' || url === '/appointments/stats') return Promise.reject(appointmentsResult)
+      return Promise.reject(new Error(`unexpected GET ${url}`))
+    }
+    if (url === '/appointments/paged') {
+      return Promise.resolve({ data: { items: appointmentsResult, totalCount: appointmentsResult.length } })
+    }
+    if (url === '/appointments/stats') {
+      return Promise.resolve({
+        data: {
+          totalCount: appointmentsResult.length,
+          completedCount: appointmentsResult.filter(a => a.status === 'completed').length,
+          remainingCount: appointmentsResult.filter(a => a.status !== 'completed' && a.status !== 'cancelled').length,
+          cancelledCount: appointmentsResult.filter(a => a.status === 'cancelled').length,
+          completedRevenue: 0,
+        },
+      })
+    }
+    return Promise.reject(new Error(`unexpected GET ${url}`))
+  })
+}
+
 const scheduledAppointment: Appointment = {
   id: 'appt-1',
   patientId: 'pat-1',
@@ -60,19 +89,22 @@ function renderAppointments() {
 describe('Appointments', () => {
   beforeEach(() => {
     localStorage.clear()
+    // Check In / Confirm / Complete / Cancel are all gated by
+    // appointments.edit.
+    localStorage.setItem('permissions', JSON.stringify(['appointments.edit']))
     vi.clearAllMocks()
     window.alert = vi.fn()
   })
 
   it('redirects to /login when the appointments list fails to load', async () => {
-    mockedApi.get.mockRejectedValueOnce(new Error('unauthorized'))
+    mockAppointmentsGet(new Error('unauthorized'))
     renderAppointments()
 
     expect(await screen.findByText('login page', undefined, LOADING_TIMEOUT)).toBeInTheDocument()
   })
 
   it("lists today's scheduled appointment with a working Check In and Confirm action", async () => {
-    mockedApi.get.mockResolvedValueOnce({ data: [scheduledAppointment] })
+    mockAppointmentsGet([scheduledAppointment])
     renderAppointments()
 
     expect(await screen.findByText('Sara Ahmad', undefined, LOADING_TIMEOUT)).toBeInTheDocument()
@@ -81,7 +113,7 @@ describe('Appointments', () => {
   })
 
   it('checks a patient in and reflects the confirmed status', async () => {
-    mockedApi.get.mockResolvedValueOnce({ data: [scheduledAppointment] })
+    mockAppointmentsGet([scheduledAppointment])
     mockedApi.post.mockResolvedValueOnce({ data: { checkInTime: todayAt(9, 1) } })
     const user = userEvent.setup()
     renderAppointments()
@@ -97,7 +129,7 @@ describe('Appointments', () => {
   // Protects the fix made earlier this session: this failure used to be
   // swallowed with only a console.error, leaving staff unaware check-in failed.
   it('alerts the user when check-in fails, and leaves the appointment scheduled', async () => {
-    mockedApi.get.mockResolvedValueOnce({ data: [scheduledAppointment] })
+    mockAppointmentsGet([scheduledAppointment])
     mockedApi.post.mockRejectedValueOnce(new Error('server error'))
     const user = userEvent.setup()
     renderAppointments()
@@ -110,7 +142,7 @@ describe('Appointments', () => {
   })
 
   it('confirms a scheduled appointment', async () => {
-    mockedApi.get.mockResolvedValueOnce({ data: [scheduledAppointment] })
+    mockAppointmentsGet([scheduledAppointment])
     mockedApi.put.mockResolvedValueOnce({ data: {} })
     const user = userEvent.setup()
     renderAppointments()
@@ -131,7 +163,7 @@ describe('Appointments', () => {
 
   // Same fix, the other silently-swallowed call site.
   it('alerts the user when a status change fails', async () => {
-    mockedApi.get.mockResolvedValueOnce({ data: [scheduledAppointment] })
+    mockAppointmentsGet([scheduledAppointment])
     mockedApi.put.mockRejectedValueOnce(new Error('server error'))
     const user = userEvent.setup()
     renderAppointments()

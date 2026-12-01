@@ -115,6 +115,8 @@ describe('DoctorDaily', () => {
 
   it('navigates to the visit workspace when Check In is clicked', async () => {
     localStorage.setItem('user', JSON.stringify({ role: 'Doctor' }))
+    // The Check In button is gated by appointments.edit.
+    localStorage.setItem('permissions', JSON.stringify(['appointments.edit']))
     mockedApi.get.mockResolvedValueOnce({ data: [appointment()] })
     const user = userEvent.setup()
     renderDoctorDaily()

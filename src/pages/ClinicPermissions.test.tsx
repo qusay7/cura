@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { render, screen, waitFor } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Routes, Route } from 'react-router-dom'
 import ClinicPermissions from './ClinicPermissions'
@@ -50,6 +50,9 @@ function renderClinicPermissions() {
 describe('ClinicPermissions', () => {
   beforeEach(() => {
     localStorage.clear()
+    // Editing permissions (toggling, Select All, save, reset-to-default) is
+    // now gated by settings.edit.
+    localStorage.setItem('permissions', JSON.stringify(['settings.edit']))
     vi.clearAllMocks()
     window.alert = vi.fn()
     window.confirm = vi.fn(() => true)
@@ -89,6 +92,9 @@ describe('ClinicPermissions', () => {
     await screen.findByRole('button', { name: /^doctor/i })
     expect(screen.getByText('1 permission')).toBeInTheDocument()
 
+    // Modules start collapsed (expandedModules defaults to an empty Set) —
+    // expand the Patients module before its permission toggles are in the DOM.
+    await user.click(screen.getByRole('button', { name: /patients/i }))
     await user.click(screen.getByRole('button', { name: /add patient/i }))
 
     expect(await screen.findByText('2 permissions')).toBeInTheDocument()
@@ -100,10 +106,15 @@ describe('ClinicPermissions', () => {
     renderClinicPermissions()
     await screen.findByRole('button', { name: /^doctor/i })
 
-    await user.click(screen.getByRole('button', { name: /select all/i }))
+    // The module-header <div role="button"> and its nested "Select All"
+    // <button> both match /select all/i (the header's accessible name
+    // flattens its own nested button's text) — scope to inside the header
+    // to get the real button, not the header itself.
+    const patientsModule = screen.getByRole('button', { name: /patients/i })
+    await user.click(within(patientsModule).getByRole('button', { name: /select all/i }))
 
     expect(await screen.findByText('2 permissions')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /deselect all/i })).toBeInTheDocument()
+    expect(within(patientsModule).getByRole('button', { name: /deselect all/i })).toBeInTheDocument()
   })
 
   it("saves the selected role's permissions", async () => {
@@ -113,6 +124,9 @@ describe('ClinicPermissions', () => {
     renderClinicPermissions()
     await screen.findByRole('button', { name: /^doctor/i })
 
+    // Modules start collapsed — expand Patients before its permission
+    // toggles are in the DOM.
+    await user.click(screen.getByRole('button', { name: /patients/i }))
     await user.click(screen.getByRole('button', { name: /add patient/i }))
     await user.click(screen.getByRole('button', { name: /save changes/i }))
 

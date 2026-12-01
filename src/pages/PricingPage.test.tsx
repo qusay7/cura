@@ -122,12 +122,16 @@ describe('PricingPage', () => {
   })
 
   it('opens WhatsApp with a prefilled message when contacting sales', async () => {
-    mockedApi.get.mockResolvedValueOnce({ data: [] })
+    // The nav's "Get Started" button only opens the signup modal — the
+    // WhatsApp contact-sales handler is wired to each plan card's own CTA
+    // button instead, so an actual plan must be loaded (not the empty list
+    // this test used to mock) to render it.
+    mockedApi.get.mockResolvedValueOnce({ data: [plan()] })
     const user = userEvent.setup()
     renderPricingPage()
-    await screen.findByText('No plans available right now')
+    await screen.findByText('Standard')
 
-    await user.click(screen.getByRole('button', { name: /get started/i }))
+    await user.click(screen.getByRole('button', { name: 'Contact us' }))
 
     expect(window.open).toHaveBeenCalledWith(
       expect.stringContaining('https://wa.me/962796139705'),

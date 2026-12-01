@@ -55,6 +55,18 @@ describe('Login', () => {
   beforeEach(() => {
     localStorage.clear()
     vi.clearAllMocks()
+    // Login.tsx fires its own background GET /version on every mount (a
+    // frontend/backend version-check, unrelated to the subdomain step).
+    // mockResolvedValueOnce/mockRejectedValueOnce queue by call order, not
+    // URL, so that call used to consume whichever value a test had queued
+    // for the subdomain lookup, leaving /version itself to fall through to
+    // the bare vi.fn() default (undefined) — undefined.then(...) then threw
+    // synchronously. Default it harmlessly here; tests that also need the
+    // subdomain-lookup call override this per-test.
+    mockedApi.get.mockImplementation((url: string) => {
+      if (url === '/version') return Promise.resolve({ data: { commit: 'test' } })
+      return Promise.reject(new Error(`unexpected GET ${url}`))
+    })
   })
 
   it('shows the subdomain step first, with the submit button disabled until something is typed', () => {
@@ -71,11 +83,15 @@ describe('Login', () => {
     await user.click(screen.getByRole('button', { name: /continue/i }))
 
     expect(await screen.findByPlaceholderText('email or username')).toBeInTheDocument()
-    expect(mockedApi.get).not.toHaveBeenCalled()
+    expect(mockedApi.get).not.toHaveBeenCalledWith(expect.stringContaining('/clinics/by-subdomain'))
   })
 
   it('resolves a real subdomain via the API and moves to the login step', async () => {
-    mockedApi.get.mockResolvedValueOnce({ data: { name: 'Huor Clinic', isAdmin: false } })
+    mockedApi.get.mockImplementation((url: string) => {
+      if (url === '/version') return Promise.resolve({ data: { commit: 'test' } })
+      if (url === '/clinics/by-subdomain/huor') return Promise.resolve({ data: { name: 'Huor Clinic', isAdmin: false } })
+      return Promise.reject(new Error(`unexpected GET ${url}`))
+    })
     const user = userEvent.setup()
     renderLogin()
 
@@ -87,14 +103,21 @@ describe('Login', () => {
   })
 
   it('shows an error and stays on the subdomain step when the subdomain does not resolve', async () => {
-    mockedApi.get.mockRejectedValueOnce(new Error('not found'))
+    mockedApi.get.mockImplementation((url: string) => {
+      if (url === '/version') return Promise.resolve({ data: { commit: 'test' } })
+      if (url === '/clinics/by-subdomain/doesnotexist') return Promise.reject(new Error('not found'))
+      return Promise.reject(new Error(`unexpected GET ${url}`))
+    })
     const user = userEvent.setup()
     renderLogin()
 
     await user.type(screen.getByPlaceholderText('clinic-name'), 'doesnotexist')
     await user.click(screen.getByRole('button', { name: /continue/i }))
 
-    expect(await screen.findByText('Clinic not found or inactive', { exact: false })).toBeInTheDocument()
+    // Login.tsx shows the error both inline under the input AND via its own
+    // built-in <MessageBoxHost /> popup (intentional redundancy) — the text
+    // now legitimately renders twice.
+    expect((await screen.findAllByText('Clinic not found or inactive', { exact: false })).length).toBeGreaterThan(0)
     expect(screen.getByPlaceholderText('clinic-name')).toBeInTheDocument()
   })
 
@@ -160,7 +183,10 @@ describe('Login', () => {
     expect(passwordInput).toHaveAttribute('type', 'password')
   })
 
-  it('shows the forgot-password text as inert instead of a non-functional link', async () => {
+  // "Forgot password?" used to be an inert placeholder (aria-disabled, no
+  // handler); it's now a real toggle button that reveals self-select help
+  // options, rather than an automatic lookup.
+  it('opens the forgot-password help options when clicked, not a dead link', async () => {
     const user = userEvent.setup()
     renderLogin()
     await user.type(screen.getByPlaceholderText('clinic-name'), 'admin')
@@ -168,6 +194,9 @@ describe('Login', () => {
     await screen.findByPlaceholderText('email or username')
 
     expect(screen.queryByRole('link', { name: /forgot password/i })).not.toBeInTheDocument()
-    expect(screen.getByText('Forgot password?')).toHaveAttribute('aria-disabled', 'true')
+    await user.click(screen.getByRole('button', { name: 'Forgot password?' }))
+
+    expect(screen.getByText(/contact support/i)).toBeInTheDocument()
+    expect(screen.getByText(/contact your clinic admin/i)).toBeInTheDocument()
   })
 })

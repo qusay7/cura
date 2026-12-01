@@ -3,6 +3,7 @@ import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Routes, Route } from 'react-router-dom'
 import Staff from './Staff'
+import MessageBoxHost from '../components/MessageBoxHost'
 import api from '../api/axios'
 
 vi.mock('../api/axios', () => ({
@@ -52,6 +53,7 @@ function renderStaff() {
         <Route path="/staff" element={<Staff />} />
         <Route path="/login" element={<div>login page</div>} />
       </Routes>
+      <MessageBoxHost />
     </MemoryRouter>
   )
 }
@@ -98,7 +100,10 @@ describe('Staff', () => {
     renderStaff()
     await screen.findByText('No staff members')
 
-    await user.click(screen.getByRole('button', { name: /\+ add staff/i }))
+    // The header "+ Add Staff" button and the empty-state "+ Add Staff"
+    // button both render when the list is empty — getAllByRole + click the
+    // first instead of getByRole.
+    await user.click(screen.getAllByRole('button', { name: /\+ add staff/i })[0])
     await user.click(screen.getByRole('button', { name: /save/i }))
 
     expect(await screen.findByText('Name required', { exact: false })).toBeInTheDocument()
@@ -112,7 +117,10 @@ describe('Staff', () => {
     renderStaff()
     await screen.findByText('No staff members')
 
-    await user.click(screen.getByRole('button', { name: /\+ add staff/i }))
+    // The header "+ Add Staff" button and the empty-state "+ Add Staff"
+    // button both render when the list is empty — getAllByRole + click the
+    // first instead of getByRole.
+    await user.click(screen.getAllByRole('button', { name: /\+ add staff/i })[0])
     // The Full Name field's <label> isn't programmatically associated (no
     // htmlFor/id) and the page's own search box is also a plain textbox, so
     // locate the modal's field via its label's sibling input instead.

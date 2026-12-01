@@ -110,7 +110,10 @@ describe('Insurance', () => {
     renderInsurance()
     await screen.findByText('No data available')
 
-    await user.click(screen.getByRole('button', { name: /add company/i }))
+    // The header "+ Add Company" button and the empty-state "+ Add Company"
+    // button both render when the list is empty — either opens the same
+    // form, so getAllByRole + click the first instead of getByRole.
+    await user.click(screen.getAllByRole('button', { name: /add company/i })[0])
     await user.type(screen.getByPlaceholderText('Company Name'), 'Bupa')
     await user.click(screen.getByRole('button', { name: /save/i }))
 
