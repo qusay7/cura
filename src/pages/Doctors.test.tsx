@@ -22,6 +22,21 @@ const mockedApi = vi.mocked(api, true)
 // fast the API resolves, so the loading screen needs a generous wait.
 const LOADING_TIMEOUT = { timeout: 2000 }
 
+// Doctors.tsx also renders <PrintHeader>, which fires its own background
+// GET /clinics/letterhead on mount. mockResolvedValueOnce queues by call
+// order, not URL, so that second call used to fall through to the bare
+// vi.fn() default (undefined), and undefined.then(...) threw synchronously.
+// Route by URL instead so call order no longer matters.
+function mockDoctorsGet(doctorsResult: { data: Doctor[] } | Error) {
+  mockedApi.get.mockImplementation((url: string) => {
+    if (url === '/clinics/letterhead') return Promise.resolve({ data: {} })
+    if (url === '/doctors') {
+      return doctorsResult instanceof Error ? Promise.reject(doctorsResult) : Promise.resolve(doctorsResult)
+    }
+    return Promise.reject(new Error(`unexpected GET ${url}`))
+  })
+}
+
 const doctor = (overrides: Partial<Doctor> = {}): Doctor => ({
   id: 'doc-1',
   fullName: 'Dr. Ali Hassan',
@@ -56,7 +71,7 @@ describe('Doctors', () => {
   })
 
   it('redirects to /login when the doctors list fails to load', async () => {
-    mockedApi.get.mockRejectedValueOnce(new Error('unauthorized'))
+    mockDoctorsGet(new Error('unauthorized'))
     renderDoctors()
 
     expect(await screen.findByText('login page', undefined, LOADING_TIMEOUT)).toBeInTheDocument()
@@ -64,7 +79,7 @@ describe('Doctors', () => {
 
   it('lists a doctor with translated specialty, phone and active status, and updates the header count', async () => {
     localStorage.setItem('permissions', JSON.stringify([]))
-    mockedApi.get.mockResolvedValueOnce({ data: [doctor()] })
+    mockDoctorsGet({ data: [doctor()] })
     renderDoctors()
 
     expect(await screen.findByText('Dr. Ali Hassan', undefined, LOADING_TIMEOUT)).toBeInTheDocument()
@@ -76,7 +91,7 @@ describe('Doctors', () => {
 
   it('hides the Add Doctor button when the user lacks permission', async () => {
     localStorage.setItem('permissions', JSON.stringify([]))
-    mockedApi.get.mockResolvedValueOnce({ data: [] })
+    mockDoctorsGet({ data: [] })
     renderDoctors()
 
     await screen.findByText('No doctors found', undefined, LOADING_TIMEOUT)
@@ -85,7 +100,7 @@ describe('Doctors', () => {
 
   it('shows the Add Doctor button when the user has permission', async () => {
     localStorage.setItem('permissions', JSON.stringify(['doctors.create']))
-    mockedApi.get.mockResolvedValueOnce({ data: [] })
+    mockDoctorsGet({ data: [] })
     renderDoctors()
 
     await screen.findByText('No doctors found', undefined, LOADING_TIMEOUT)
@@ -94,7 +109,7 @@ describe('Doctors', () => {
 
   it('hides the per-doctor Edit button when the user lacks permission', async () => {
     localStorage.setItem('permissions', JSON.stringify([]))
-    mockedApi.get.mockResolvedValueOnce({ data: [doctor()] })
+    mockDoctorsGet({ data: [doctor()] })
     renderDoctors()
 
     await screen.findByText('Dr. Ali Hassan', undefined, LOADING_TIMEOUT)
@@ -103,7 +118,7 @@ describe('Doctors', () => {
 
   it('navigates to the edit page — not the detail page — when Edit is clicked', async () => {
     localStorage.setItem('permissions', JSON.stringify(['doctors.edit']))
-    mockedApi.get.mockResolvedValueOnce({ data: [doctor()] })
+    mockDoctorsGet({ data: [doctor()] })
     const user = userEvent.setup()
     renderDoctors()
     await screen.findByText('Dr. Ali Hassan', undefined, LOADING_TIMEOUT)
@@ -114,7 +129,7 @@ describe('Doctors', () => {
   })
 
   it('filters the list by specialty as the user types', async () => {
-    mockedApi.get.mockResolvedValueOnce({
+    mockDoctorsGet({
       data: [doctor(), doctor({ id: 'doc-2', fullName: 'Dr. Lina Odeh', specialty: 'dermatology' })],
     })
     const user = userEvent.setup()
@@ -128,7 +143,7 @@ describe('Doctors', () => {
   })
 
   it("navigates to the doctor's detail page when the card is clicked", async () => {
-    mockedApi.get.mockResolvedValueOnce({ data: [doctor()] })
+    mockDoctorsGet({ data: [doctor()] })
     const user = userEvent.setup()
     renderDoctors()
     await screen.findByText('Dr. Ali Hassan', undefined, LOADING_TIMEOUT)

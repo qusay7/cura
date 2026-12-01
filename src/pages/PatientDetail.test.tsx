@@ -47,6 +47,24 @@ const patientRecord = (overrides: Partial<Record<string, unknown>> = {}) => ({
   ...overrides,
 })
 
+// PatientDetail.tsx renders <PrintHeader>, which fires its own background
+// GET /clinics/letterhead on mount, and also fires GET
+// /appointments/patient/:id (caught internally, display-only). A single
+// mockResolvedValueOnce/mockRejectedValueOnce queues by call order, not
+// URL, so those extra calls used to fall through to the bare vi.fn()
+// default (undefined), and undefined.then(...) threw synchronously. Route
+// by URL instead so call order no longer matters.
+function mockPatientDetailGet(patientResult: { data: unknown } | Error) {
+  mockedApi.get.mockImplementation((url: string) => {
+    if (url === '/clinics/letterhead') return Promise.resolve({ data: {} })
+    if (url === '/appointments/patient/pat-1') return Promise.resolve({ data: [] })
+    if (url === '/patients/pat-1') {
+      return patientResult instanceof Error ? Promise.reject(patientResult) : Promise.resolve(patientResult)
+    }
+    return Promise.reject(new Error(`unexpected GET ${url}`))
+  })
+}
+
 function renderPatientDetail() {
   render(
     <MemoryRouter initialEntries={['/patients/pat-1']}>
@@ -69,7 +87,7 @@ describe('PatientDetail', () => {
 
   it("displays the patient's info, age and active status", async () => {
     localStorage.setItem('permissions', JSON.stringify([]))
-    mockedApi.get.mockResolvedValueOnce({ data: patientRecord() })
+    mockPatientDetailGet({ data: patientRecord() })
     renderPatientDetail()
 
     expect(await screen.findByRole('heading', { name: 'Sara Ahmad' }, LOADING_TIMEOUT)).toBeInTheDocument()
@@ -79,7 +97,7 @@ describe('PatientDetail', () => {
   })
 
   it('shows the not-found state and then redirects to the patients list', async () => {
-    mockedApi.get.mockRejectedValueOnce(new Error('not found'))
+    mockPatientDetailGet(new Error('not found'))
     renderPatientDetail()
 
     expect(await screen.findByText('Patient not found', undefined, LOADING_TIMEOUT)).toBeInTheDocument()
@@ -88,7 +106,7 @@ describe('PatientDetail', () => {
 
   it('hides the Edit and Delete buttons when the user lacks permission', async () => {
     localStorage.setItem('permissions', JSON.stringify([]))
-    mockedApi.get.mockResolvedValueOnce({ data: patientRecord() })
+    mockPatientDetailGet({ data: patientRecord() })
     renderPatientDetail()
     await screen.findByRole('heading', { name: 'Sara Ahmad' }, LOADING_TIMEOUT)
 
@@ -98,7 +116,7 @@ describe('PatientDetail', () => {
 
   it('navigates to the edit page when Edit is clicked', async () => {
     localStorage.setItem('permissions', JSON.stringify(['patients.edit']))
-    mockedApi.get.mockResolvedValueOnce({ data: patientRecord() })
+    mockPatientDetailGet({ data: patientRecord() })
     const user = userEvent.setup()
     renderPatientDetail()
     await screen.findByRole('heading', { name: 'Sara Ahmad' }, LOADING_TIMEOUT)
@@ -110,7 +128,7 @@ describe('PatientDetail', () => {
 
   it('deletes the patient after confirmation and returns to the list', async () => {
     localStorage.setItem('permissions', JSON.stringify(['patients.delete']))
-    mockedApi.get.mockResolvedValueOnce({ data: patientRecord() })
+    mockPatientDetailGet({ data: patientRecord() })
     mockedApi.delete.mockResolvedValueOnce({ data: {} })
     const user = userEvent.setup()
     renderPatientDetail()
@@ -125,7 +143,7 @@ describe('PatientDetail', () => {
 
   it('shows an inline error toast when deleting the patient fails', async () => {
     localStorage.setItem('permissions', JSON.stringify(['patients.delete']))
-    mockedApi.get.mockResolvedValueOnce({ data: patientRecord() })
+    mockPatientDetailGet({ data: patientRecord() })
     mockedApi.delete.mockRejectedValueOnce(new Error('server error'))
     const user = userEvent.setup()
     renderPatientDetail()
