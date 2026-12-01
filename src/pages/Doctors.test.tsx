@@ -104,7 +104,10 @@ describe('Doctors', () => {
     renderDoctors()
 
     await screen.findByText('No doctors found', undefined, LOADING_TIMEOUT)
-    expect(screen.getByRole('button', { name: /add doctor/i })).toBeInTheDocument()
+    // The header "+ Add Doctor" button and the empty-state "+ Add Doctor"
+    // button both render when the list is empty and the permission is
+    // granted — getAllByRole instead of getByRole, same as Patients.test.tsx.
+    expect(screen.getAllByRole('button', { name: /add doctor/i }).length).toBeGreaterThan(0)
   })
 
   it('hides the per-doctor Edit button when the user lacks permission', async () => {

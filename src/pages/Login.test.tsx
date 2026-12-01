@@ -114,7 +114,10 @@ describe('Login', () => {
     await user.type(screen.getByPlaceholderText('clinic-name'), 'doesnotexist')
     await user.click(screen.getByRole('button', { name: /continue/i }))
 
-    expect(await screen.findByText('Clinic not found or inactive', { exact: false })).toBeInTheDocument()
+    // Login.tsx shows the error both inline under the input AND via its own
+    // built-in <MessageBoxHost /> popup (intentional redundancy) — the text
+    // now legitimately renders twice.
+    expect((await screen.findAllByText('Clinic not found or inactive', { exact: false })).length).toBeGreaterThan(0)
     expect(screen.getByPlaceholderText('clinic-name')).toBeInTheDocument()
   })
 
@@ -180,7 +183,10 @@ describe('Login', () => {
     expect(passwordInput).toHaveAttribute('type', 'password')
   })
 
-  it('shows the forgot-password text as inert instead of a non-functional link', async () => {
+  // "Forgot password?" used to be an inert placeholder (aria-disabled, no
+  // handler); it's now a real toggle button that reveals self-select help
+  // options, rather than an automatic lookup.
+  it('opens the forgot-password help options when clicked, not a dead link', async () => {
     const user = userEvent.setup()
     renderLogin()
     await user.type(screen.getByPlaceholderText('clinic-name'), 'admin')
@@ -188,6 +194,9 @@ describe('Login', () => {
     await screen.findByPlaceholderText('email or username')
 
     expect(screen.queryByRole('link', { name: /forgot password/i })).not.toBeInTheDocument()
-    expect(screen.getByText('Forgot password?')).toHaveAttribute('aria-disabled', 'true')
+    await user.click(screen.getByRole('button', { name: 'Forgot password?' }))
+
+    expect(screen.getByText(/contact support/i)).toBeInTheDocument()
+    expect(screen.getByText(/contact your clinic admin/i)).toBeInTheDocument()
   })
 })

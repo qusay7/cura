@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, within, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Routes, Route } from 'react-router-dom'
 import Patients from './Patients'
@@ -34,16 +34,36 @@ const patient = (overrides: Partial<Patient> = {}): Patient => ({
 })
 
 // ✅ Patients.tsx يعرض <PrintHeader> اللي يستدعي GET /clinics/letterhead
-// بشكل مستقل ومتزامن مع GET /patients — mockResolvedValueOnce لا يفرّق بين
-// الرابطين، فأي ترتيب تنفيذ غير متوقّع كان يُسقط /clinics/letterhead على
-// undefined ويُنهار PrintHeader. نفرّق بالرابط دائماً بدل الاعتماد على الترتيب.
-function mockPatientsGet(patientsResult: Patient[] | Error) {
-  mockedApi.get.mockImplementation((url: string) => {
+// بشكل مستقل ومتزامن مع GET /patients/paged و /patients/stats —
+// mockResolvedValueOnce لا يفرّق بين الروابط، فأي ترتيب تنفيذ غير متوقّع كان
+// يُسقط /clinics/letterhead على undefined ويُنهار PrintHeader. نفرّق بالرابط
+// دائماً بدل الاعتماد على الترتيب.
+//
+// القائمة الآن مُرقَّمة فعلياً بالسيرفر (/patients/paged + /patients/stats)
+// بدل /patients القديم اللي يرجّع كل المرضى دفعة وحدة، والتصفية بالبحث
+// أصبحت على السيرفر (عبر params.search) بدل الفلترة بالجافاسكريبت محلياً —
+// نحاكي ذلك بتصفية القائمة الثابتة بنفس المنطق القديم حسب params.search.
+function mockPatientsGet(allPatients: Patient[] | Error) {
+  mockedApi.get.mockImplementation((url: string, config?: { params?: { search?: string } }) => {
     if (url === '/clinics/letterhead') return Promise.resolve({ data: {} })
-    if (url === '/patients') {
-      return patientsResult instanceof Error
-        ? Promise.reject(patientsResult)
-        : Promise.resolve({ data: patientsResult })
+    if (allPatients instanceof Error) {
+      if (url === '/patients/paged' || url === '/patients/stats') return Promise.reject(allPatients)
+      return Promise.reject(new Error(`unexpected GET ${url}`))
+    }
+    const search = config?.params?.search?.toLowerCase()
+    const filtered = search ? allPatients.filter(p => p.fullName.toLowerCase().includes(search)) : allPatients
+    if (url === '/patients/paged') {
+      return Promise.resolve({ data: { items: filtered, totalCount: filtered.length } })
+    }
+    if (url === '/patients/stats') {
+      return Promise.resolve({
+        data: {
+          totalCount: filtered.length,
+          maleCount: filtered.filter(p => p.gender === 'male').length,
+          femaleCount: filtered.filter(p => p.gender === 'female').length,
+          avgAge: null,
+        },
+      })
     }
     return Promise.reject(new Error(`unexpected GET ${url}`))
   })
@@ -114,8 +134,11 @@ describe('Patients', () => {
 
     await user.type(screen.getByPlaceholderText(/search by name/i), 'Omar')
 
+    // Search is debounced (400ms) and now refetches from the server instead
+    // of filtering the already-loaded list client-side — wait for the
+    // refetch to land instead of asserting immediately.
+    await waitFor(() => expect(screen.queryByText('Sara Ahmad')).not.toBeInTheDocument(), { timeout: 2000 })
     expect(screen.getByText('Omar Khalil')).toBeInTheDocument()
-    expect(screen.queryByText('Sara Ahmad')).not.toBeInTheDocument()
   })
 
   it("navigates to the patient's detail page when a row is clicked", async () => {

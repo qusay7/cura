@@ -101,6 +101,9 @@ describe('DoctorCalendar', () => {
   })
 
   it('renders an available slot and navigates to book it when clicked', async () => {
+    // An available slot is only clickable with appointments.create — without
+    // it, it's a plain <span>, not actually about dates/freshness at all.
+    localStorage.setItem('permissions', JSON.stringify(['appointments.create']))
     mockCalendarGets({ '/schedules/doctor/doc-1/calendar': calendarData() })
     renderDoctorCalendar()
 
@@ -114,6 +117,8 @@ describe('DoctorCalendar', () => {
   })
 
   it('books an available slot via the keyboard (Tab + Enter), not just a mouse click', async () => {
+    // Same appointments.create gate as the mouse-click test above.
+    localStorage.setItem('permissions', JSON.stringify(['appointments.create']))
     mockCalendarGets({ '/schedules/doctor/doc-1/calendar': calendarData() })
     const user = userEvent.setup()
     renderDoctorCalendar()

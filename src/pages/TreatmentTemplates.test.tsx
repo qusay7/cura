@@ -3,6 +3,7 @@ import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Routes, Route } from 'react-router-dom'
 import TreatmentTemplates from './TreatmentTemplates'
+import MessageBoxHost from '../components/MessageBoxHost'
 import api from '../api/axios'
 
 vi.mock('../api/axios', () => ({
@@ -46,6 +47,7 @@ function renderTemplates() {
         <Route path="/settings/templates" element={<TreatmentTemplates />} />
         <Route path="/dashboard" element={<div>dashboard page</div>} />
       </Routes>
+      <MessageBoxHost />
     </MemoryRouter>
   )
 }
@@ -111,7 +113,10 @@ describe('TreatmentTemplates', () => {
     renderTemplates()
     await screen.findByText('No templates yet — click "Add Template" to start')
 
-    await user.click(screen.getByRole('button', { name: /\+ add template/i }))
+    // The header "+ Add Template" button and the empty-state "+ Add
+    // Template" button both render when the list is empty — getAllByRole +
+    // click the first instead of getByRole.
+    await user.click(screen.getAllByRole('button', { name: /\+ add template/i })[0])
     await user.click(screen.getByRole('button', { name: /^save$/i }))
 
     expect(await screen.findByText('Name is required', { exact: false })).toBeInTheDocument()
@@ -125,7 +130,10 @@ describe('TreatmentTemplates', () => {
     renderTemplates()
     await screen.findByText('No templates yet — click "Add Template" to start')
 
-    await user.click(screen.getByRole('button', { name: /\+ add template/i }))
+    // The header "+ Add Template" button and the empty-state "+ Add
+    // Template" button both render when the list is empty — getAllByRole +
+    // click the first instead of getByRole.
+    await user.click(screen.getAllByRole('button', { name: /\+ add template/i })[0])
     const [nameInput] = screen.getAllByRole('textbox')
     await user.type(nameInput, 'Consultation')
     await user.click(screen.getByRole('button', { name: /^save$/i }))

@@ -106,7 +106,10 @@ describe('Users', () => {
     renderUsers()
 
     await screen.findByText('No users found', undefined, LOADING_TIMEOUT)
-    expect(screen.getByRole('button', { name: /add user/i })).toBeInTheDocument()
+    // The header "+ Add User" button and the empty-state "+ Add User" button
+    // both render when the list is empty and the permission is granted —
+    // getAllByRole instead of getByRole, same as Patients.test.tsx.
+    expect(screen.getAllByRole('button', { name: /add user/i }).length).toBeGreaterThan(0)
   })
 
   it('hides the per-user toggle button for roles the backend would reject', async () => {
@@ -120,6 +123,7 @@ describe('Users', () => {
 
   it("toggles a user's active status", async () => {
     localStorage.setItem('user', JSON.stringify({ role: 'ClinicAdmin' }))
+    localStorage.setItem('permissions', JSON.stringify(['users.toggle']))
     mockUsersGet([userItem({ isActive: true })])
     mockedApi.patch.mockResolvedValueOnce({ data: {} })
     const user = userEvent.setup()
@@ -134,6 +138,7 @@ describe('Users', () => {
 
   it('shows an inline error toast when toggling a user fails', async () => {
     localStorage.setItem('user', JSON.stringify({ role: 'ClinicAdmin' }))
+    localStorage.setItem('permissions', JSON.stringify(['users.toggle']))
     mockUsersGet([userItem()])
     mockedApi.patch.mockRejectedValueOnce(new Error('server error'))
     const user = userEvent.setup()

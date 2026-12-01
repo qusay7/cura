@@ -73,7 +73,11 @@ describe('Dashboard', () => {
 
   it('shows patient and appointment stats, hiding quick actions the user lacks permission for', async () => {
     localStorage.setItem('user', JSON.stringify({ role: 'ClinicAdmin', fullName: 'Sara' }))
-    localStorage.setItem('permissions', JSON.stringify([]))
+    // Each stat card is now gated by its own "view" permission (not just the
+    // quick-action buttons by "create") — grant the view permissions this
+    // test needs visible, withhold staff.view and the create permissions to
+    // keep testing what the name says.
+    localStorage.setItem('permissions', JSON.stringify(['patients.view', 'appointments.view']))
     mockDashboardGets()
     renderDashboard()
 
@@ -86,7 +90,9 @@ describe('Dashboard', () => {
 
   it('shows the staff card and quick-action buttons when the user has the right permissions', async () => {
     localStorage.setItem('user', JSON.stringify({ role: 'ClinicAdmin', fullName: 'Sara' }))
-    localStorage.setItem('permissions', JSON.stringify(['patients.create', 'staff.view', 'appointments.create']))
+    // Each stat card is now gated by its own "view" permission on top of the
+    // quick-action buttons' "create" permission — grant both.
+    localStorage.setItem('permissions', JSON.stringify(['patients.view', 'patients.create', 'staff.view', 'appointments.view', 'appointments.create']))
     mockDashboardGets()
     renderDashboard()
 
@@ -100,7 +106,8 @@ describe('Dashboard', () => {
 
   it('renders the subscription section with remaining days and usage bars', async () => {
     localStorage.setItem('user', JSON.stringify({ role: 'ClinicAdmin', fullName: 'Sara' }))
-    localStorage.setItem('permissions', JSON.stringify([]))
+    // The subscription section is gated by subscription.view.
+    localStorage.setItem('permissions', JSON.stringify(['subscription.view']))
     mockDashboardGets({
       '/dashboard': {
         ...baseDashboardData,
@@ -135,7 +142,7 @@ describe('Dashboard', () => {
           ],
         })
       }
-      if (url === '/plans') {
+      if (url === '/plans/admin') {
         return Promise.resolve({
           data: [{ id: 'p1', name: 'Basic', isActive: true, monthlyPrice: 20, yearlyPrice: 199, maxDoctors: 2, maxPatients: 300 }],
         })
@@ -154,7 +161,7 @@ describe('Dashboard', () => {
     localStorage.setItem('user', JSON.stringify({ role: 'SuperAdmin', fullName: 'Admin' }))
     mockedApi.get.mockImplementation((url: string) => {
       if (url === '/clinics') return Promise.reject(new Error('server error'))
-      if (url === '/plans') return Promise.resolve({ data: [] })
+      if (url === '/plans/admin') return Promise.resolve({ data: [] })
       return Promise.reject(new Error(`unexpected GET ${url}`))
     })
     renderDashboard()
@@ -166,7 +173,7 @@ describe('Dashboard', () => {
     localStorage.setItem('user', JSON.stringify({ role: 'SuperAdmin', fullName: 'Admin' }))
     mockedApi.get.mockImplementation((url: string) => {
       if (url === '/clinics') return Promise.resolve({ data: [] })
-      if (url === '/plans') return Promise.resolve({ data: [] })
+      if (url === '/plans/admin') return Promise.resolve({ data: [] })
       return Promise.reject(new Error(`unexpected GET ${url}`))
     })
     const user = userEvent.setup()
