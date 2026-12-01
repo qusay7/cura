@@ -187,6 +187,7 @@ export default defineConfig({
     allowedHosts: [
       'localhost',
       '127.0.0.1',
+      '192.168.1.52',
       'aqil.tailbc17de.ts.net',
       'cura100.com',
       'www.cura100.com',
