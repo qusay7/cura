@@ -143,9 +143,9 @@ const fmtRange = (from: Date, to: Date, locale: string) =>
   )}`;
 
 // ── ألوان النظام ──
-const PRIMARY = "#5B8C8F";
+const PRIMARY = "#497072";
 const TEXT_DARK = "#2C3E3F";
-const TEXT_MUTED = "#6B8A8C";
+const TEXT_MUTED = "#556E70";
 const BORDER = "#DCE5E5";
 
 const STATUS_STYLE: Record<SlotStatus, { bg: string; color: string }> = {

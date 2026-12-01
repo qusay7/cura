@@ -13,7 +13,7 @@ interface ECGAnimationProps {
 }
 
 
-const DEFAULT_COLOR = '#5B8C8F'
+const DEFAULT_COLOR = '#497072'
 const DEFAULT_COLOR_LIGHT = '#8BAFB1'
 const DEFAULT_COLOR_DARK = '#4A7679'
 
@@ -149,7 +149,7 @@ export const ECGAnimation = ({
         if (vp.length < 2) return
 
         ctx.save()
-        ctx.strokeStyle = 'rgba(91,140,143,0.08)'
+        ctx.strokeStyle = 'rgba(73,112,114,0.08)'
         ctx.lineWidth = 8
         ctx.lineJoin = 'round'
         ctx.lineCap = 'round'
@@ -211,7 +211,7 @@ export const ECGAnimation = ({
         ctx.save()
         ctx.beginPath()
         ctx.arc(gx, gy, 6, 0, Math.PI * 2)
-        ctx.strokeStyle = 'rgba(91,140,143,0.3)'
+        ctx.strokeStyle = 'rgba(73,112,114,0.3)'
         ctx.lineWidth = 1.2
         ctx.stroke()
         ctx.restore()

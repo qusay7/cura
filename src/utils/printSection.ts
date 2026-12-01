@@ -75,13 +75,13 @@ export const printSection = async (opts: {
       <title>${escapeHtml(opts.title)}</title>
       <style>
         body { font-family: 'Cairo', 'Inter', sans-serif; color: #2C3E3F; padding: 32px; max-width: 720px; margin: 0 auto; }
-        .letterhead { display: flex; align-items: center; gap: 12px; border-bottom: 2px solid #5B8C8F; padding-bottom: 14px; margin-bottom: 20px; }
+        .letterhead { display: flex; align-items: center; gap: 12px; border-bottom: 2px solid #497072; padding-bottom: 14px; margin-bottom: 20px; }
         .letterhead img { width: 48px; height: 48px; object-fit: contain; border-radius: 8px; }
         .clinic-name { font-size: 18px; font-weight: 700; margin: 0; }
-        .clinic-meta { font-size: 11.5px; color: #6B8A8C; margin: 2px 0 0; }
+        .clinic-meta { font-size: 11.5px; color: #556E70; margin: 2px 0 0; }
         h2 { font-size: 16px; margin: 0 0 16px; }
         .body-text { font-size: 14px; line-height: 1.8; white-space: pre-wrap; }
-        .footer { margin-top: 28px; font-size: 10.5px; color: #6B8A8C; border-top: 1px solid #DCE5E5; padding-top: 10px; }
+        .footer { margin-top: 28px; font-size: 10.5px; color: #556E70; border-top: 1px solid #DCE5E5; padding-top: 10px; }
       </style>
     </head>
     <body>

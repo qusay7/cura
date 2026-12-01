@@ -9,10 +9,10 @@ import { showMessageBox } from '../utils/messageBox'
 const getStoredLang = (): 'ar' | 'en' =>
   (localStorage.getItem('cura-lang') as 'ar' | 'en') || 'en'
 
-const PRIMARY = '#5B8C8F'
+const PRIMARY = '#497072'
 const PRIMARY_SOFT = '#E8F0F0'
 const TEXT_DARK = '#2C3E3F'
-const TEXT_MUTED = '#6B8A8C'
+const TEXT_MUTED = '#556E70'
 const BORDER = '#DCE5E5'
 const CARD_BG = '#FFFFFF'
 
@@ -264,7 +264,7 @@ export default function EditUser() {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div style={{ marginBottom: 20 }}>
-      <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#6B8A8C', marginBottom: 8, letterSpacing: '0.5px' }}>
+      <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#556E70', marginBottom: 8, letterSpacing: '0.5px' }}>
         {label}
       </label>
       {children}

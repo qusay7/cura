@@ -25,7 +25,7 @@ const globalCss = `
 
 /* Form focus styles */
 .form-input:focus, .form-select:focus, .form-textarea:focus {
-  border-color: #5B8C8F !important;
+  border-color: #497072 !important;
   box-shadow: 0 0 0 3px rgba(91, 140, 143, 0.1) !important;
 }
 

@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from 'react'
 import { registerSW } from 'virtual:pwa-register'
 
-const PRIMARY = '#5B8C8F'
+const PRIMARY = '#497072'
 const BORDER = '#DCE5E5'
 
 // ✅ نص دقيقة — كافي عشان أي نشر جديد يوصل أي تاب مفتوح بسرعة معقولة، بدون
@@ -73,7 +73,7 @@ export default function UpdatePrompt() {
           <p style={{ fontSize: 14, fontWeight: 600, color: '#2C3E3F', margin: 0 }}>
             {isAr ? 'تحديث جديد متوفر' : 'New version available'}
           </p>
-          <p style={{ fontSize: 11, color: '#6B8A8C', margin: '2px 0 0' }}>
+          <p style={{ fontSize: 11, color: '#556E70', margin: '2px 0 0' }}>
             {isAr ? 'أعد تحميل الصفحة لتفعيل آخر التحديثات' : 'Reload to get the latest updates'}
           </p>
         </div>
@@ -95,7 +95,7 @@ export default function UpdatePrompt() {
           style={{
             padding: '8px 14px', background: 'transparent',
             border: `1px solid ${BORDER}`, borderRadius: 10,
-            fontSize: 12, color: '#6B8A8C', cursor: 'pointer',
+            fontSize: 12, color: '#556E70', cursor: 'pointer',
           }}
         >
           {isAr ? 'لاحقاً' : 'Later'}

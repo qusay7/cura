@@ -274,7 +274,7 @@ export default function Users() {
                 borderRadius: 12, padding: '10px 20px', fontSize: 13,
                 fontWeight: 500, cursor: 'pointer', display: 'flex',
                 alignItems: 'center', gap: 8, transition: 'all 0.2s ease',
-                boxShadow: '0 2px 8px rgba(91,140,143,0.2)',
+                boxShadow: '0 2px 8px rgba(73,112,114,0.2)',
               }}
               onMouseEnter={e => {
                 e.currentTarget.style.background = '#4A7679'

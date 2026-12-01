@@ -13,9 +13,9 @@ const globalCss = `
 @keyframes fade-up { from { opacity:0; transform:translateY(16px);} to { opacity:1; transform:translateY(0);} }
 .settle-shell { animation: fade-up 0.35s ease both; }
 .settle-tabs { display:flex; gap:6px; background:#FFF; padding:5px; border-radius:16px; border:1px solid #DCE5E5; width:fit-content; margin-bottom:24px; flex-wrap:wrap; }
-.settle-tab { padding:9px 20px; border-radius:12px; font-size:13px; font-weight:600; cursor:pointer; border:none; background:transparent; color:#6B8A8C; transition:all 0.2s ease; }
-.settle-tab.active { background:#5B8C8F; color:#FFF; box-shadow:0 4px 12px rgba(91,140,143,0.25); }
-.settle-tab:not(.active):hover { background:#E8F0F0; color:#5B8C8F; }
+.settle-tab { padding:9px 20px; border-radius:12px; font-size:13px; font-weight:600; cursor:pointer; border:none; background:transparent; color:#556E70; transition:all 0.2s ease; }
+.settle-tab.active { background:#497072; color:#FFF; box-shadow:0 4px 12px rgba(73,112,114,0.25); }
+.settle-tab:not(.active):hover { background:#E8F0F0; color:#497072; }
 @media(max-width:768px){ .settle-tabs{ width:100%; } .settle-tab{ flex:1; } }
 
 /* ✅ رأس الطباعة — مخفي بالشاشة العادية، يظهر بس وقت الطباعة (زر 🖨️ طباعة) */

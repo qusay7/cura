@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-const PRIMARY = '#5B8C8F'
+const PRIMARY = '#497072'
 const BORDER = '#DCE5E5'
 
 export default function PWAInstallPrompt() {
@@ -87,7 +87,7 @@ export default function PWAInstallPrompt() {
           <p style={{ fontSize: 14, fontWeight: 600, color: '#2C3E3F', margin: 0 }}>
             {isAr ? 'تثبيت التطبيق' : 'Install App'}
           </p>
-          <p style={{ fontSize: 11, color: '#6B8A8C', margin: '2px 0 0' }}>
+          <p style={{ fontSize: 11, color: '#556E70', margin: '2px 0 0' }}>
             {isAr ? 'أضف CURA لشاشتك الرئيسية' : 'Add CURA to your home screen'}
           </p>
         </div>
@@ -109,7 +109,7 @@ export default function PWAInstallPrompt() {
           style={{
             padding: '8px 14px', background: 'transparent',
             border: `1px solid ${BORDER}`, borderRadius: 10,
-            fontSize: 12, color: '#6B8A8C', cursor: 'pointer',
+            fontSize: 12, color: '#556E70', cursor: 'pointer',
           }}
         >
           {isAr ? 'لاحقاً' : 'Later'}

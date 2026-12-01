@@ -46,15 +46,15 @@ const globalCss = `
 .appointments-table{width:100%;border-collapse:separate;border-spacing:0;}
 .appointments-table th{position:sticky;top:0;background:#F8FAFA;z-index:10;}
 .appointments-table td{transition:background 0.2s ease;}
-.search-input:focus{border-color:#5B8C8F !important;box-shadow:0 0 0 3px rgba(91,140,143,0.1) !important;}
+.search-input:focus{border-color:#497072 !important;box-shadow:0 0 0 3px rgba(73,112,114,0.1) !important;}
 .react-datepicker-wrapper{width:100%;} .react-datepicker__input-container{width:100%;}
 .react-datepicker__input-container input{width:100%;background:#FFFFFF;border:1px solid #DCE5E5;border-radius:12px;padding:10px 14px;font-size:13px;font-family:inherit;color:#2C3E3F;outline:none;transition:all 0.2s ease;cursor:pointer;direction:ltr !important;text-align:left !important;}
-.react-datepicker__input-container input:focus{border-color:#5B8C8F;box-shadow:0 0 0 3px rgba(91,140,143,0.1);}
+.react-datepicker__input-container input:focus{border-color:#497072;box-shadow:0 0 0 3px rgba(73,112,114,0.1);}
 .react-datepicker{font-family:inherit;border-radius:16px;border-color:#DCE5E5;}
 .react-datepicker__header{background-color:#E8F0F0;border-bottom-color:#DCE5E5;}
 .react-datepicker__current-month{color:#2C3E3F;font-weight:600;}
-.react-datepicker__day-name{color:#6B8A8C;}
-.react-datepicker__day--selected{background-color:#5B8C8F;}
+.react-datepicker__day-name{color:#556E70;}
+.react-datepicker__day--selected{background-color:#497072;}
 .react-datepicker__day--selected:hover{background-color:#4A7679;}
 .react-datepicker__day:hover{background-color:#E8F0F0;}
 .action-btn{border-radius:8px;padding:5px 10px;font-size:11px;font-weight:600;cursor:pointer;transition:all 0.2s ease;border:1px solid;white-space:nowrap;}
@@ -216,7 +216,7 @@ const FilterBar = ({
   ]
   
   const statusFilters = [
-    { value:'all_status', label:t.allStatus,  icon:'📋', color:'#6B8A8C', bg:'#F1F4F4' },
+    { value:'all_status', label:t.allStatus,  icon:'📋', color:'#556E70', bg:'#F1F4F4' },
     { value:'scheduled',  label:t.scheduled,  icon:'⏰', color:'#F59E0B', bg:'#FFF8E1' },
     { value:'confirmed',  label:t.confirmed,  icon:'✓',  color:'#22C55E', bg:'#E8F5E9' },
     { value:'completed',  label:t.completed,  icon:'✔️', color:PRIMARY,   bg:PRIMARY_SOFT },
@@ -1306,7 +1306,7 @@ export default function Appointments() {
           </div>
           {hasPermission('appointments.create') && (
             <button onClick={()=>navigate('/appointments/add')}
-              style={{ background:PRIMARY, color:'#FFFFFF', border:'none', borderRadius:12, padding:'10px 20px', fontSize:13, fontWeight:500, cursor:'pointer', display:'flex', alignItems:'center', gap:8, transition:'all 0.2s ease', boxShadow:'0 2px 8px rgba(91,140,143,0.2)' }}
+              style={{ background:PRIMARY, color:'#FFFFFF', border:'none', borderRadius:12, padding:'10px 20px', fontSize:13, fontWeight:500, cursor:'pointer', display:'flex', alignItems:'center', gap:8, transition:'all 0.2s ease', boxShadow:'0 2px 8px rgba(73,112,114,0.2)' }}
               onMouseEnter={e=>{e.currentTarget.style.background=PRIMARY_DARK;e.currentTarget.style.transform='translateY(-1px)'}}
               onMouseLeave={e=>{e.currentTarget.style.background=PRIMARY;e.currentTarget.style.transform='translateY(0)'}}>
               <span style={{ fontSize:16 }}>+</span> {t.addAppointment}

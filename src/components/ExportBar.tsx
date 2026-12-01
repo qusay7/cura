@@ -4,7 +4,7 @@ import api from '../api/axios'
 const CARD_BG = '#FFFFFF'
 const BORDER = '#DCE5E5'
 const TEXT_DARK = '#2C3E3F'
-const TEXT_MUTED = '#6B8A8C'
+const TEXT_MUTED = '#556E70'
 
 const LABELS = {
   ar: { print: 'طباعة', exportPdf: 'PDF', exportExcel: 'Excel', failed: 'تعذّر التصدير' },

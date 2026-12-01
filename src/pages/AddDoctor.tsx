@@ -12,8 +12,8 @@ const globalCss = `
 .add-doctor-shell { animation: fade-up 0.4s cubic-bezier(0.2,0.9,0.4,1.1) both; }
 .add-doctor-shell * { box-sizing:border-box; }
 .form-input:focus, .form-select:focus, .form-textarea:focus {
-  border-color: #5B8C8F !important;
-  box-shadow: 0 0 0 3px rgba(91,140,143,0.1) !important;
+  border-color: #497072 !important;
+  box-shadow: 0 0 0 3px rgba(73,112,114,0.1) !important;
   outline: none;
 }
 @media(max-width:768px) {
@@ -223,12 +223,12 @@ const DepartmentSelect = ({ departments, value, onChange, placeholder, isAr }: {
         width: '100%', background: '#FFFFFF', border: `1px solid #DCE5E5`,
         borderRadius: 12, padding: '10px 14px', fontSize: 14,
         fontFamily: isAr ? "'Cairo',sans-serif" : "'Inter',sans-serif",
-        color: value ? '#2C3E3F' : '#6B8A8C', cursor: 'pointer',
+        color: value ? '#2C3E3F' : '#556E70', cursor: 'pointer',
         display: 'flex', justifyContent: 'space-between', alignItems: 'center',
       }}
         onClick={() => setOpen(prev => !prev)}>
         <span>{selectedLabel || placeholder}</span>
-        <span style={{ fontSize: 10, color: '#6B8A8C' }}>{open ? '▲' : '▼'}</span>
+        <span style={{ fontSize: 10, color: '#556E70' }}>{open ? '▲' : '▼'}</span>
       </div>
 
       {open && (
@@ -256,7 +256,7 @@ const DepartmentSelect = ({ departments, value, onChange, placeholder, isAr }: {
           <div
             onClick={() => { onChange(''); setOpen(false); setSearch('') }}
             style={{
-              padding: '9px 14px', fontSize: 13, cursor: 'pointer', color: '#6B8A8C',
+              padding: '9px 14px', fontSize: 13, cursor: 'pointer', color: '#556E70',
               background: !value ? '#E8F0F0' : 'transparent',
             }}
             onMouseEnter={e => e.currentTarget.style.background = '#F8FAFA'}
@@ -267,7 +267,7 @@ const DepartmentSelect = ({ departments, value, onChange, placeholder, isAr }: {
           {/* النتائج */}
           <div style={{ maxHeight: 200, overflowY: 'auto' }}>
             {filtered.length === 0 ? (
-              <div style={{ padding: '10px 14px', fontSize: 13, color: '#6B8A8C', textAlign: 'center' }}>
+              <div style={{ padding: '10px 14px', fontSize: 13, color: '#556E70', textAlign: 'center' }}>
                 {isAr ? 'لا نتائج' : 'No results'}
               </div>
             ) : filtered.map(d => {
@@ -279,7 +279,7 @@ const DepartmentSelect = ({ departments, value, onChange, placeholder, isAr }: {
                   style={{
                     padding: '9px 14px', fontSize: 13, cursor: 'pointer',
                     background: isSelected ? '#E8F0F0' : 'transparent',
-                    color: isSelected ? '#5B8C8F' : '#2C3E3F',
+                    color: isSelected ? '#497072' : '#2C3E3F',
                     fontWeight: isSelected ? 600 : 400,
                   }}
                   onMouseEnter={e => { if (!isSelected) e.currentTarget.style.background = '#F8FAFA' }}

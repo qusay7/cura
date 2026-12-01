@@ -65,10 +65,10 @@ interface Props {
 const normalizeDateTime = (dt: string) =>
   dt.replace('T', ' ').replace(/Z$/, '').replace(/\+\d{2}:\d{2}$/, '').slice(0, 16)
 
-const PRIMARY = '#5B8C8F'
+const PRIMARY = '#497072'
 const PRIMARY_SOFT = '#E8F0F0'
 const TEXT_DARK = '#2C3E3F'
-const TEXT_MUTED = '#6B8A8C'
+const TEXT_MUTED = '#556E70'
 const BORDER = '#DCE5E5'
 
 export default function AppointmentCalendar({ doctorId, onSelectSlot, isFirstVisit = true, initialDateTime, lang }: Props) {

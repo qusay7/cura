@@ -22,7 +22,7 @@ const globalCss = `
   text-align: start;
   padding: 12px 16px;
   background: #F8FAFA;
-  color: #6B8A8C;
+  color: #556E70;
   font-weight: 600;
   font-size: 12px;
   border-bottom: 1px solid #DCE5E5;
@@ -70,8 +70,8 @@ const globalCss = `
   transition: all 0.2s ease;
   white-space: nowrap;
 }
-.onprem-btn.transfer { background: rgba(91, 140, 143, 0.12); color: #5B8C8F; }
-.onprem-btn.transfer:hover { background: #5B8C8F; color: #fff; }
+.onprem-btn.transfer { background: rgba(91, 140, 143, 0.12); color: #497072; }
+.onprem-btn.transfer:hover { background: #497072; color: #fff; }
 
 .onprem-form-container {
   background: #FFFFFF;
@@ -83,7 +83,7 @@ const globalCss = `
 .onprem-form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .onprem-form-field { display: flex; flex-direction: column; gap: 6px; }
 .onprem-form-field.full { grid-column: 1 / -1; }
-.onprem-form-label { font-size: 12px; font-weight: 600; color: #6B8A8C; }
+.onprem-form-label { font-size: 12px; font-weight: 600; color: #556E70; }
 .onprem-form-input {
   padding: 10px 14px;
   border: 1px solid #DCE5E5;
@@ -92,21 +92,21 @@ const globalCss = `
   font-family: inherit;
   color: #2C3E3F;
 }
-.onprem-form-input:focus { outline: none; border-color: #5B8C8F; }
+.onprem-form-input:focus { outline: none; border-color: #497072; }
 
 .onprem-btn-primary {
-  background: #5B8C8F; color: #fff; border: none; border-radius: 12px;
+  background: #497072; color: #fff; border: none; border-radius: 12px;
   padding: 10px 22px; font-size: 13px; font-weight: 600; cursor: pointer;
 }
 .onprem-btn-primary:hover { background: #4A7679; }
 .onprem-btn-secondary {
   background: transparent; border: 1px solid #DCE5E5; border-radius: 12px;
-  padding: 10px 18px; font-size: 13px; color: #6B8A8C; cursor: pointer;
+  padding: 10px 18px; font-size: 13px; color: #556E70; cursor: pointer;
 }
 
 .onprem-issued-panel {
   background: #E8F0F0;
-  border: 1px solid #5B8C8F;
+  border: 1px solid #497072;
   border-radius: 16px;
   padding: 18px 20px;
   margin-bottom: 24px;

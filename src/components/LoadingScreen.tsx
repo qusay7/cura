@@ -52,7 +52,7 @@ export const LoadingScreen = ({
               justifyContent: 'space-between',
               marginTop: 12,
               fontSize: 9,
-              color: '#6B8A8C',
+              color: '#556E70',
               letterSpacing: '0.5px',
             }}
           >
@@ -76,7 +76,7 @@ export const LoadingScreen = ({
         <p
           style={{
             fontSize: 13,
-            color: '#6B8A8C',
+            color: '#556E70',
             marginBottom: 24,
           }}
         >
@@ -97,7 +97,7 @@ export const LoadingScreen = ({
                 width: 6,
                 height: 6,
                 borderRadius: '50%',
-                background: '#5B8C8F',
+                background: '#497072',
                 animation: `pulse-soft 1.5s ${i * 0.2}s infinite`,
               }}
             />

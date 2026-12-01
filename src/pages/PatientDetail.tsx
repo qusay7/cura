@@ -23,9 +23,9 @@ const globalCss = `
 .patient-detail-shell ::-webkit-scrollbar { width: 5px; }
 .patient-detail-shell ::-webkit-scrollbar-track { background: #E8EDEE; border-radius: 4px; }
 .patient-detail-shell ::-webkit-scrollbar-thumb { background: #8BAFB1; border-radius: 4px; }
-.ptab-btn { padding:8px 18px; border-radius:10px; font-size:13px; font-weight:600; cursor:pointer; transition:all 0.2s; border:1px solid #DCE5E5; background:transparent; color:#6B8A8C; }
-.ptab-btn.active { background:#5B8C8F; color:#FFF; border-color:#5B8C8F; }
-.ptab-btn:not(.active):hover { background:#E8F0F0; color:#5B8C8F; }
+.ptab-btn { padding:8px 18px; border-radius:10px; font-size:13px; font-weight:600; cursor:pointer; transition:all 0.2s; border:1px solid #DCE5E5; background:transparent; color:#556E70; }
+.ptab-btn.active { background:#497072; color:#FFF; border-color:#497072; }
+.ptab-btn:not(.active):hover { background:#E8F0F0; color:#497072; }
 @media(max-width: 768px) {
   .patient-detail-title { font-size: 24px !important; }
   .info-grid { grid-template-columns: 1fr !important; gap: 16px !important; }
@@ -33,9 +33,9 @@ const globalCss = `
 }
 `
 
-const PRIMARY      = '#5B8C8F'
+const PRIMARY      = '#497072'
 const TEXT_DARK    = '#2C3E3F'
-const TEXT_MUTED   = '#6B8A8C'
+const TEXT_MUTED   = '#556E70'
 const BORDER       = '#DCE5E5'
 const CARD_BG      = '#FFFFFF'
 const SUCCESS      = '#4A7679'

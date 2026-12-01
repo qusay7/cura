@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import api from '../api/axios'
 
 const TEXT_DARK = '#2C3E3F'
-const TEXT_MUTED = '#6B8A8C'
+const TEXT_MUTED = '#556E70'
 
 /**
  * ✅ رأس طباعة موحّد — يجيب شعار واسم العيادة تلقائياً، ويعرضهم بس وقت الطباعة

@@ -42,7 +42,7 @@ const globalCss = `
 .form-label {
   font-size: 12px;
   font-weight: 600;
-  color: #6B8A8C;
+  color: #556E70;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -60,7 +60,7 @@ const globalCss = `
 
 .form-input:focus {
   outline: none;
-  border-color: #5B8C8F;
+  border-color: #497072;
   box-shadow: 0 0 0 3px rgba(91, 140, 143, 0.1);
 }
 
@@ -80,7 +80,7 @@ const globalCss = `
 
 .form-textarea:focus {
   outline: none;
-  border-color: #5B8C8F;
+  border-color: #497072;
   box-shadow: 0 0 0 3px rgba(91, 140, 143, 0.1);
 }
 
@@ -229,14 +229,14 @@ const globalCss = `
 .price-label {
   font-size: 11px;
   font-weight: 500;
-  color: #6B8A8C;
+  color: #556E70;
   margin-bottom: 6px;
 }
 
 .price-value {
   font-size: 22px;
   font-weight: 700;
-  color: #5B8C8F;
+  color: #497072;
 }
 
 .price-currency {
@@ -260,7 +260,7 @@ const globalCss = `
 }
 
 .limit-label {
-  color: #6B8A8C;
+  color: #556E70;
 }
 
 .limit-value {
@@ -285,7 +285,7 @@ const globalCss = `
 
 .features-list-empty {
   font-size: 12px;
-  color: #6B8A8C;
+  color: #556E70;
   font-style: italic;
 }
 
@@ -299,7 +299,7 @@ const globalCss = `
 }
 
 .feature-check {
-  color: #5B8C8F;
+  color: #497072;
   font-weight: 700;
   flex-shrink: 0;
 }
@@ -317,15 +317,15 @@ const globalCss = `
   padding: 10px;
   font-size: 12px;
   font-weight: 500;
-  color: #5B8C8F;
+  color: #497072;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .btn-edit:hover {
-  background: #5B8C8F;
+  background: #497072;
   color: white;
-  border-color: #5B8C8F;
+  border-color: #497072;
 }
 
 .btn-toggle {
@@ -361,7 +361,7 @@ const globalCss = `
 
 /* Buttons */
 .btn-primary {
-  background: #5B8C8F;
+  background: #497072;
   color: white;
   border: none;
   border-radius: 14px;
@@ -388,14 +388,14 @@ const globalCss = `
   padding: 10px 20px;
   font-size: 13px;
   font-weight: 500;
-  color: #6B8A8C;
+  color: #556E70;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .btn-secondary:hover {
   background: #E8F0F0;
-  border-color: #5B8C8F;
+  border-color: #497072;
 }
 
 .btn-success {
@@ -430,7 +430,7 @@ const globalCss = `
 
 .alert-success {
   background: #E8F0F0;
-  border: 1px solid #5B8C8F;
+  border: 1px solid #497072;
   border-radius: 14px;
   padding: 14px 18px;
   margin-bottom: 20px;
@@ -453,7 +453,7 @@ const globalCss = `
   height: 48px;
   border-radius: 50%;
   border: 3px solid #E8F0F0;
-  border-top-color: #5B8C8F;
+  border-top-color: #497072;
   animation: spin 0.8s linear infinite;
   margin: 0 auto 16px;
 }

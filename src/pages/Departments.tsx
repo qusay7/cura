@@ -588,7 +588,7 @@ export default function Departments() {
                   borderRadius: 12, padding: '10px 20px', fontSize: 13,
                   fontWeight: 500, cursor: locked ? 'not-allowed' : 'pointer', display: 'flex',
                   alignItems: 'center', gap: 8,
-                  boxShadow: locked ? 'none' : '0 2px 8px rgba(91,140,143,0.2)',
+                  boxShadow: locked ? 'none' : '0 2px 8px rgba(73,112,114,0.2)',
                 }}
               >
                 <span style={{ fontSize: 16 }}>{locked ? '🔒' : '+'}</span>

@@ -3,10 +3,10 @@ import { createPortal } from 'react-dom'
 
 // ─── ألوان افتراضية (نفس هوية Cura) — تقدر تتجاوزها بالـ props لو صفحة عندها لوحة ألوان مختلفة ───
 const DEFAULTS = {
-  primary: '#5B8C8F',
+  primary: '#497072',
   primarySoft: '#E8F0F0',
   textDark: '#2C3E3F',
-  textMuted: '#6B8A8C',
+  textMuted: '#556E70',
   border: '#DCE5E5',
   cardBg: '#FFFFFF',
 }

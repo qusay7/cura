@@ -22,7 +22,7 @@ const globalCss = `
 
 .dash-shell { animation: fade-up 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1) both; }
 .dash-shell * { box-sizing: border-box; }
-*:focus-visible { outline: 2px solid #5B8C8F; outline-offset: 2px; border-radius: 8px; }
+*:focus-visible { outline: 2px solid #497072; outline-offset: 2px; border-radius: 8px; }
 
 .stat-card { transition: all 0.2s ease; }
 .stat-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px -8px rgba(0,0,0,0.08); }
