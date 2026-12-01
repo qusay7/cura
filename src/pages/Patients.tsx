@@ -62,7 +62,7 @@ const globalCss = `
 /* Search input */
 .search-input:focus {
   border-color: #497072 !important;
-  box-shadow: 0 0 0 3px rgba(91, 140, 143, 0.1) !important;
+  box-shadow: 0 0 0 3px rgba(73, 112, 114, 0.1) !important;
 }
 
 @media(max-width: 768px) {
@@ -498,7 +498,7 @@ export default function Patients() {
                 alignItems: 'center',
                 gap: 8,
                 transition: 'all 0.2s ease',
-                boxShadow: '0 2px 8px rgba(91, 140, 143, 0.2)',
+                boxShadow: '0 2px 8px rgba(73, 112, 114, 0.2)',
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.background = '#4A7679'

@@ -70,7 +70,7 @@ const globalCss = `
   transition: all 0.2s ease;
   white-space: nowrap;
 }
-.onprem-btn.transfer { background: rgba(91, 140, 143, 0.12); color: #497072; }
+.onprem-btn.transfer { background: rgba(73, 112, 114, 0.12); color: #497072; }
 .onprem-btn.transfer:hover { background: #497072; color: #fff; }
 
 .onprem-form-container {

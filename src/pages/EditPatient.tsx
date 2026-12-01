@@ -26,7 +26,7 @@ const globalCss = `
 /* Form focus styles */
 .form-input:focus, .form-select:focus, .form-textarea:focus {
   border-color: #497072 !important;
-  box-shadow: 0 0 0 3px rgba(91, 140, 143, 0.1) !important;
+  box-shadow: 0 0 0 3px rgba(73, 112, 114, 0.1) !important;
 }
 
 /* Custom scrollbar */
@@ -1038,29 +1038,14 @@ export default function EditPatient() {
             <button
               type="submit"
               disabled={saving}
+              className="btn-primary"
               style={{
                 flex: 1,
-                background: PRIMARY,
-                color: '#FFFFFF',
-                border: 'none',
-                borderRadius: 12,
-                padding: '12px',
-                fontSize: 14,
-                fontWeight: 600,
                 fontFamily: isAr ? "'Cairo', sans-serif" : "'Inter', sans-serif",
-                cursor: saving ? 'not-allowed' : 'pointer',
-                transition: 'all 0.2s ease',
-                opacity: saving ? 0.7 : 1,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: 8,
-              }}
-              onMouseEnter={(e) => {
-                if (!saving) e.currentTarget.style.background = '#4A7679'
-              }}
-              onMouseLeave={(e) => {
-                if (!saving) e.currentTarget.style.background = PRIMARY
               }}
             >
               {saving ? (
@@ -1083,23 +1068,7 @@ export default function EditPatient() {
             <button
               type="button"
               onClick={() => navigate(`/patients/${id}`)}
-              style={{
-                padding: '12px 32px',
-                background: 'transparent',
-                border: `1px solid ${BORDER}`,
-                borderRadius: 12,
-                fontSize: 14,
-                fontWeight: 500,
-                color: TEXT_MUTED,
-                cursor: 'pointer',
-                transition: 'all 0.2s ease',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.background = PRIMARY_SOFT
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = 'transparent'
-              }}
+              className="btn-secondary"
             >
               {t.cancel}
             </button>

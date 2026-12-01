@@ -204,16 +204,12 @@ export default function VisitNoteModal({ isOpen, onClose, onSaved, appointmentId
 
         {/* Footer */}
         <div style={{ padding: '16px 24px', borderTop: `1px solid ${BORDER}`, display: 'flex', gap: 10 }}>
-          <button form="visit-note-form" type="submit" disabled={saving}
-            style={{ flex: 1, background: PRIMARY, color: '#FFF', border: 'none', borderRadius: 12, padding: '11px', fontSize: 14, fontWeight: 600, cursor: saving ? 'not-allowed' : 'pointer', opacity: saving ? 0.7 : 1, transition: 'all 0.2s ease', fontFamily: isAr ? "'Cairo',sans-serif" : "'Inter',sans-serif" }}
-            onMouseEnter={e => { if (!saving) e.currentTarget.style.background = '#4A7679' }}
-            onMouseLeave={e => { if (!saving) e.currentTarget.style.background = PRIMARY }}>
+          <button form="visit-note-form" type="submit" disabled={saving} className="btn-primary"
+            style={{ flex: 1, padding: '11px', fontFamily: isAr ? "'Cairo',sans-serif" : "'Inter',sans-serif" }}>
             {saving ? t.saving : `💾 ${t.save}`}
           </button>
-          <button type="button" onClick={onClose}
-            style={{ padding: '11px 24px', background: 'transparent', border: `1px solid ${BORDER}`, borderRadius: 12, fontSize: 14, color: TEXT_MUTED, cursor: 'pointer' }}
-            onMouseEnter={e => e.currentTarget.style.background = PRIMARY_SOFT}
-            onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
+          <button type="button" onClick={onClose} className="btn-secondary"
+            style={{ padding: '11px 24px', fontWeight: 'normal' }}>
             {t.cancel}
           </button>
         </div>

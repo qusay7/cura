@@ -500,16 +500,11 @@ export default function AddPatient() {
           </div>
 
           <div style={{display:'flex',gap:12,marginTop:24,paddingTop:8}}>
-            <button type="submit" disabled={loading}
-              style={{flex:1,background:PRIMARY,color:'#FFF',border:'none',borderRadius:12,padding:'12px',fontSize:14,fontWeight:600,cursor:loading?'not-allowed':'pointer',opacity:loading?0.7:1,display:'flex',alignItems:'center',justifyContent:'center',gap:8}}
-              onMouseEnter={e=>{if(!loading)e.currentTarget.style.background=PRIMARY_DARK}}
-              onMouseLeave={e=>{if(!loading)e.currentTarget.style.background=PRIMARY}}>
+            <button type="submit" disabled={loading} className="btn-primary"
+              style={{flex:1,display:'flex',alignItems:'center',justifyContent:'center',gap:8}}>
               {loading ? <><span style={{width:14,height:14,borderRadius:'50%',border:'2px solid rgba(255,255,255,0.3)',borderTopColor:'#FFF',animation:'spin 0.8s linear infinite'}} />{t.saving}</> : t.submit}
             </button>
-            <button type="button" onClick={()=>navigate('/patients')}
-              style={{padding:'12px 32px',background:'transparent',border:`1px solid ${BORDER}`,borderRadius:12,fontSize:14,fontWeight:500,color:TEXT_MUTED,cursor:'pointer'}}
-              onMouseEnter={e=>e.currentTarget.style.background=PRIMARY_SOFT}
-              onMouseLeave={e=>e.currentTarget.style.background='transparent'}>
+            <button type="button" onClick={()=>navigate('/patients')} className="btn-secondary">
               {t.cancel}
             </button>
           </div>

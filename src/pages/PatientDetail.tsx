@@ -358,9 +358,8 @@ export default function PatientDetail() {
 
   <div style={{ width: 1, background: BORDER }} />
             {hasPermission('patients.edit') && (
-              <button onClick={()=>navigate(`/patients/${id}/edit`)}
-                style={{ background:PRIMARY, color:'#FFF', border:'none', borderRadius:10, padding:'8px 20px', fontSize:13, fontWeight:500, cursor:'pointer' }}
-                onMouseEnter={e=>e.currentTarget.style.background='#4A7679'} onMouseLeave={e=>e.currentTarget.style.background=PRIMARY}>
+              <button onClick={()=>navigate(`/patients/${id}/edit`)} className="btn-primary"
+                style={{ borderRadius:10, padding:'8px 20px', fontSize:13, fontWeight:500 }}>
                 ✏️ {t.edit}
               </button>
             )}
