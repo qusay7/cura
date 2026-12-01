@@ -481,9 +481,9 @@ const Sidebar = ({ lang, isAr, onNavigate, hasElectronicInvoicing, hasMultipleDe
       key: 'clinical', labelAr: 'المرضى والمواعيد', labelEn: 'Patients & Appointments', icon: 'ti-calendar',
       items: [
         { path: '/patients', labelAr: 'المرضى', labelEn: 'Patients', icon: 'ti-users', permission: 'patients.view', superAdminOnly: false },
+        { path: '/doctors', labelAr: 'الأطباء', labelEn: 'Doctors', icon: 'ti-stethoscope', permission: 'doctors.view', superAdminOnly: false },
         { path: '/appointments', labelAr: 'المواعيد', labelEn: 'Appointments', icon: 'ti-calendar', permission: 'appointments.view', superAdminOnly: false },
         { path: '/daily', labelAr: 'جدول اليوم', labelEn: "Today's Schedule", icon: 'ti-calendar-event', permission: 'daily.view', superAdminOnly: false },
-        { path: '/doctors', labelAr: 'الأطباء', labelEn: 'Doctors', icon: 'ti-stethoscope', permission: 'doctors.view', superAdminOnly: false },
         { path: '/doctor-calendar', labelAr: 'تقويم الطبيب', labelEn: 'Doctor Calendar', icon: 'ti-calendar-week', permission: 'appointments.view', superAdminOnly: false },
       ],
     },
