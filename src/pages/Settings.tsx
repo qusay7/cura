@@ -55,18 +55,18 @@ const globalCss = `
 }
 
 .tab-btn.active {
-  background: linear-gradient(135deg, #5B8C8F 0%, #4A7679 100%);
+  background: linear-gradient(135deg, #497072 0%, #4A7679 100%);
   color: white;
   box-shadow: 0 4px 12px rgba(91, 140, 143, 0.2);
 }
 
 .tab-btn:not(.active) {
-  color: #6B8A8C;
+  color: #556E70;
 }
 
 .tab-btn:not(.active):hover {
   background: #E8F0F0;
-  color: #5B8C8F;
+  color: #497072;
 }
 
 /* Form Styles */
@@ -104,7 +104,7 @@ const globalCss = `
 .form-label {
   font-size: 12px;
   font-weight: 600;
-  color: #6B8A8C;
+  color: #556E70;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -122,7 +122,7 @@ const globalCss = `
 
 .form-input:focus, .form-textarea:focus, .form-select:focus {
   outline: none;
-  border-color: #5B8C8F;
+  border-color: #497072;
   box-shadow: 0 0 0 3px rgba(91, 140, 143, 0.1);
 }
 
@@ -140,7 +140,7 @@ const globalCss = `
 }
 
 .subscription-header {
-  background: linear-gradient(135deg, #5B8C8F 0%, #4A7679 100%);
+  background: linear-gradient(135deg, #497072 0%, #4A7679 100%);
   padding: 24px;
   color: white;
   text-align: center;
@@ -193,7 +193,7 @@ const globalCss = `
 }
 
 .usage-label {
-  color: #6B8A8C;
+  color: #556E70;
 }
 
 .usage-value {
@@ -211,7 +211,7 @@ const globalCss = `
 .usage-bar-fill {
   height: 100%;
   border-radius: 100px;
-  background: linear-gradient(90deg, #5B8C8F, #8BAFB1);
+  background: linear-gradient(90deg, #497072, #8BAFB1);
   transition: width 0.8s ease;
 }
 
@@ -222,7 +222,7 @@ const globalCss = `
 /* Alert Messages */
 .alert-success {
   background: #E8F0F0;
-  border: 1px solid #5B8C8F;
+  border: 1px solid #497072;
   border-radius: 14px;
   padding: 14px 20px;
   color: #2C3E3F;
@@ -246,7 +246,7 @@ const globalCss = `
 
 /* Buttons */
 .btn-primary {
-  background: #5B8C8F;
+  background: #497072;
   color: white;
   border: none;
   padding: 12px 28px;
@@ -297,7 +297,7 @@ const globalCss = `
   height: 48px;
   border-radius: 50%;
   border: 3px solid #E8F0F0;
-  border-top-color: #5B8C8F;
+  border-top-color: #497072;
   animation: spin 0.8s linear infinite;
   margin: 0 auto 16px;
 }
@@ -976,7 +976,7 @@ export default function Settings() {
                 </div>
                 <div>
                   <input type="file" accept=".png,.jpg,.jpeg,.webp,.svg" onChange={handleLogoSelect} id="logo-input" style={{ display: 'none' }} />
-                  <label htmlFor="logo-input" style={{ display: 'inline-block', cursor: 'pointer', marginBottom: 8, background: '#E8F0F0', color: '#5B8C8F', border: 'none', borderRadius: 12, padding: '9px 18px', fontSize: 13, fontWeight: 600 }}>
+                  <label htmlFor="logo-input" style={{ display: 'inline-block', cursor: 'pointer', marginBottom: 8, background: '#E8F0F0', color: '#497072', border: 'none', borderRadius: 12, padding: '9px 18px', fontSize: 13, fontWeight: 600 }}>
                     {isAr ? 'اختر صورة' : 'Choose Image'}
                   </label>
                   {logoFile && (

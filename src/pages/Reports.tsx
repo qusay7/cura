@@ -8,10 +8,10 @@ import { hasPermission } from '../utils/permissions'
 const getStoredLang = (): 'ar' | 'en' =>
   (localStorage.getItem('cura-lang') as 'ar' | 'en') || 'en'
 
-const PRIMARY      = '#5B8C8F'
+const PRIMARY      = '#497072'
 const PRIMARY_DARK = '#4A7679'
 const TEXT_DARK    = '#2C3E3F'
-const TEXT_MUTED   = '#6B8A8C'
+const TEXT_MUTED   = '#556E70'
 const BORDER       = '#DCE5E5'
 const CARD_BG      = '#FFFFFF'
 const SUCCESS      = '#16A34A'
@@ -29,7 +29,7 @@ const css = `
 .rep-shell { animation:fade-up 0.4s cubic-bezier(0.2,0.9,0.4,1.1) both; }
 .rep-shell * { box-sizing:border-box; }
 .stat-card { transition:all 0.2s ease; cursor:default; }
-.stat-card:hover { transform:translateY(-3px); box-shadow:0 8px 24px rgba(91,140,143,0.12) !important; }
+.stat-card:hover { transform:translateY(-3px); box-shadow:0 8px 24px rgba(73,112,114,0.12) !important; }
 .tab-btn { padding:8px 18px; border-radius:10px; font-size:13px; font-weight:600; cursor:pointer; border:none; transition:all 0.2s; }
 .tab-btn.active { background:${PRIMARY}; color:#FFF; }
 .tab-btn:not(.active) { background:transparent; color:${TEXT_MUTED}; }

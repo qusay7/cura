@@ -20,8 +20,8 @@ const globalCss = `
 .add-appointment-shell * { box-sizing:border-box; }
 
 .form-input:focus, .form-select:focus, .form-textarea:focus {
-  border-color: #5B8C8F !important;
-  box-shadow: 0 0 0 3px rgba(91,140,143,0.1) !important;
+  border-color: #497072 !important;
+  box-shadow: 0 0 0 3px rgba(73,112,114,0.1) !important;
   outline: none;
 }
 
@@ -33,7 +33,7 @@ const globalCss = `
   text-align:center;
   transition:all 0.3s ease;
 }
-.disabled-message:hover { border-color:#5B8C8F; background:#F8FAFA; }
+.disabled-message:hover { border-color:#497072; background:#F8FAFA; }
 
 .calendar-container {
   background:white;
@@ -42,22 +42,22 @@ const globalCss = `
   overflow:hidden;
   transition:all 0.3s ease;
 }
-.calendar-container:hover { border-color:#5B8C8F; box-shadow:0 4px 12px rgba(91,140,143,0.1); }
+.calendar-container:hover { border-color:#497072; box-shadow:0 4px 12px rgba(73,112,114,0.1); }
 .calendar-container .rbc-toolbar { padding:16px; background:#F8FAFA; border-bottom:1px solid #DCE5E5; flex-wrap:wrap; gap:12px; }
 .calendar-container .rbc-toolbar button { color:#2C3E3F; border:1px solid #DCE5E5; background:white; border-radius:8px; padding:6px 14px; font-size:13px; font-weight:500; transition:all 0.2s ease; }
-.calendar-container .rbc-toolbar button:hover { background:#E8F0F0; border-color:#5B8C8F; color:#5B8C8F; }
-.calendar-container .rbc-toolbar button.rbc-active { background:#5B8C8F; border-color:#5B8C8F; color:white; }
+.calendar-container .rbc-toolbar button:hover { background:#E8F0F0; border-color:#497072; color:#497072; }
+.calendar-container .rbc-toolbar button.rbc-active { background:#497072; border-color:#497072; color:white; }
 .calendar-container .rbc-toolbar-label { font-weight:600; color:#2C3E3F; font-size:15px; }
-.calendar-container .rbc-header { padding:12px 8px; background:#F8FAFA; font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:0.5px; color:#6B8A8C; border-bottom:1px solid #DCE5E5; }
-.calendar-container .rbc-event { background:#5B8C8F; border-radius:8px; padding:4px 8px; font-size:12px; transition:all 0.2s ease; border:none; }
-.calendar-container .rbc-event:hover { background:#4A7679; transform:scale(1.02); box-shadow:0 2px 8px rgba(91,140,143,0.3); }
+.calendar-container .rbc-header { padding:12px 8px; background:#F8FAFA; font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:0.5px; color:#556E70; border-bottom:1px solid #DCE5E5; }
+.calendar-container .rbc-event { background:#497072; border-radius:8px; padding:4px 8px; font-size:12px; transition:all 0.2s ease; border:none; }
+.calendar-container .rbc-event:hover { background:#4A7679; transform:scale(1.02); box-shadow:0 2px 8px rgba(73,112,114,0.3); }
 .calendar-container .rbc-current-time-indicator { background-color:#F59E0B; }
 .selected-appointment-info { animation:slide-in 0.3s ease-out; }
 
 .reminders-badge { animation:slide-in 0.3s ease-out; }
 .reminder-preset-btn { transition:all 0.2s ease; }
 .reminder-preset-btn:hover { transform:translateY(-2px); }
-.reminder-preset-btn.active { box-shadow:0 4px 12px rgba(91,140,143,0.3); }
+.reminder-preset-btn.active { box-shadow:0 4px 12px rgba(73,112,114,0.3); }
 
 @media(max-width:768px) {
   .add-appointment-title { font-size:24px !important; }
@@ -880,12 +880,12 @@ export default function AddAppointment() {
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: insuranceApplies ? 12 : 4, flexWrap: 'wrap' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                       <span style={{ fontSize: 18 }}>🏥</span>
-                      <span style={{ fontSize: 13, fontWeight: 700, color: insuranceApplies ? '#16A34A' : '#6B8A8C' }}>
+                      <span style={{ fontSize: 13, fontWeight: 700, color: insuranceApplies ? '#16A34A' : '#556E70' }}>
                         {isAr ? `تأمين نشط — ${insurance.companyName}` : `Active Insurance — ${insurance.companyName}`}
                       </span>
                     </div>
                     <label style={{ display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer' }}>
-                      <span style={{ fontSize: 11, color: '#6B8A8C', fontWeight: 600 }}>
+                      <span style={{ fontSize: 11, color: '#556E70', fontWeight: 600 }}>
                         {insuranceApplies ? (isAr ? 'يشمله التأمين' : 'Covered') : (isAr ? 'مستثنى' : 'Excluded')}
                       </span>
                       <input type="checkbox" checked={insuranceApplies} onChange={e => setInsuranceApplies(e.target.checked)}
@@ -896,7 +896,7 @@ export default function AddAppointment() {
                   {insuranceApplies ? (
                     <>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-                        <span style={{ fontSize: 11.5, color: '#6B8A8C' }}>{isAr ? 'نسبة التغطية:' : 'Coverage rate:'}</span>
+                        <span style={{ fontSize: 11.5, color: '#556E70' }}>{isAr ? 'نسبة التغطية:' : 'Coverage rate:'}</span>
                         <input type="number" min={0} max={100} value={overrideRate} onChange={e => setOverrideRate(e.target.value)}
                           style={{ width: 60, padding: '3px 6px', border: '1px solid #86EFAC', borderRadius: 8, fontSize: 12, fontWeight: 700, color: '#16A34A', textAlign: 'center', fontFamily: "'Inter',sans-serif" }} />
                         <span style={{ fontSize: 12, color: '#16A34A', fontWeight: 700 }}>%</span>
@@ -909,31 +909,31 @@ export default function AddAppointment() {
 
                       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 10 }}>
                         <div style={{ textAlign: 'center', background: '#FFF', borderRadius: 10, padding: '10px 6px' }}>
-                          <p style={{ fontSize: 11, color: '#6B8A8C', margin: '0 0 4px' }}>{isAr ? 'إجمالي الزيارة' : 'Total'}</p>
+                          <p style={{ fontSize: 11, color: '#556E70', margin: '0 0 4px' }}>{isAr ? 'إجمالي الزيارة' : 'Total'}</p>
                           <p style={{ fontSize: 16, fontWeight: 700, color: '#2C3E3F', margin: 0, fontFamily: "'Inter',monospace" }}>
                             {total} {getCurrencySymbol(isAr ? 'ar' : 'en')}
                           </p>
                         </div>
                         <div style={{ textAlign: 'center', background: '#FFF', borderRadius: 10, padding: '10px 6px' }}>
-                          <p style={{ fontSize: 11, color: '#6B8A8C', margin: '0 0 4px' }}>{isAr ? 'يدفع التأمين' : 'Insurance pays'}</p>
+                          <p style={{ fontSize: 11, color: '#556E70', margin: '0 0 4px' }}>{isAr ? 'يدفع التأمين' : 'Insurance pays'}</p>
                           <p style={{ fontSize: 16, fontWeight: 700, color: '#16A34A', margin: 0, fontFamily: "'Inter',monospace" }}>
                             {insAmount.toFixed(2)} {getCurrencySymbol(isAr ? 'ar' : 'en')}
                           </p>
                         </div>
                         <div style={{ textAlign: 'center', background: '#FFFBEB', borderRadius: 10, padding: '10px 6px', border: '1px solid #FCD34D' }}>
-                          <p style={{ fontSize: 11, color: '#6B8A8C', margin: '0 0 4px' }}>{isAr ? 'يدفع المريض' : 'Patient pays'}</p>
+                          <p style={{ fontSize: 11, color: '#556E70', margin: '0 0 4px' }}>{isAr ? 'يدفع المريض' : 'Patient pays'}</p>
                           <p style={{ fontSize: 16, fontWeight: 700, color: '#F59E0B', margin: 0, fontFamily: "'Inter',monospace" }}>
                             {patAmount.toFixed(2)} {getCurrencySymbol(isAr ? 'ar' : 'en')}
                           </p>
                         </div>
                       </div>
-                      <p style={{ fontSize: 11, color: '#6B8A8C', margin: '8px 0 0', textAlign: 'center' }}>
+                      <p style={{ fontSize: 11, color: '#556E70', margin: '8px 0 0', textAlign: 'center' }}>
                         📋 {isAr ? 'رقم البوليصة' : 'Policy'}: {insurance.policyNumber}
                         {' · '}{isAr ? 'صالحة حتى' : 'Valid until'}: {insurance.expiryDate}
                       </p>
                     </>
                   ) : (
-                    <p style={{ fontSize: 12, color: '#6B8A8C', margin: 0 }}>
+                    <p style={{ fontSize: 12, color: '#556E70', margin: 0 }}>
                       {isAr
                         ? `⚠️ هذا الموعد مستثنى من التأمين — يدفع المريض كامل المبلغ (${total} ${getCurrencySymbol('ar')})`
                         : `⚠️ This visit is excluded from insurance — patient pays the full amount (${total} ${getCurrencySymbol('en')})`}
@@ -951,7 +951,7 @@ export default function AddAppointment() {
 
             {/* لا يوجد تأمين */}
             {insurance && !insurance.hasInsurance && form.patientId && (
-              <div style={{ background:'#F8FAFA', border:'1px solid #DCE5E5', borderRadius:10, padding:'10px 14px', marginBottom:12, fontSize:12, color:'#6B8A8C', display:'flex', alignItems:'center', gap:8 }}>
+              <div style={{ background:'#F8FAFA', border:'1px solid #DCE5E5', borderRadius:10, padding:'10px 14px', marginBottom:12, fontSize:12, color:'#556E70', display:'flex', alignItems:'center', gap:8 }}>
                 <span>ℹ️</span> {isAr?'المريض لا يملك تأميناً نشطاً':'Patient has no active insurance'}
               </div>
             )}

@@ -13,11 +13,11 @@ const getStoredLang = (): 'ar' | 'en' => {
   return lang === 'ar' ? 'ar' : 'en'
 }
 
-const PRIMARY      = '#5B8C8F'
+const PRIMARY      = '#497072'
 const PRIMARY_DARK = '#4A7679'
 const PRIMARY_SOFT = '#E8F0F0'
 const TEXT_DARK    = '#2C3E3F'
-const TEXT_MUTED   = '#6B8A8C'
+const TEXT_MUTED   = '#556E70'
 const BORDER       = '#DCE5E5'
 const SUCCESS_BG   = '#F0FDF4'
 const SUCCESS_C    = '#16A34A'

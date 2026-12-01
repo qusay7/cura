@@ -12,9 +12,9 @@ import { showMessageBox } from '../utils/messageBox'
 
 const getStoredLang = (): 'ar' | 'en' => (localStorage.getItem('cura-lang') as 'ar' | 'en') || 'en'
 
-const PRIMARY      = '#5B8C8F'
+const PRIMARY      = '#497072'
 const TEXT_DARK    = '#2C3E3F'
-const TEXT_MUTED   = '#6B8A8C'
+const TEXT_MUTED   = '#556E70'
 const BORDER       = '#DCE5E5'
 const CARD_BG      = '#FFFFFF'
 const SUCCESS      = '#16A34A'

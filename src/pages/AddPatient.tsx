@@ -17,7 +17,7 @@ const isDuplicatePatientNumberError = (errData: unknown) =>
 const globalCss = `
 .add-patient-shell { animation:fade-up 0.4s cubic-bezier(0.2,0.9,0.4,1.1) both; }
 .add-patient-shell * { box-sizing:border-box; }
-.form-input:focus,.form-select:focus,.form-textarea:focus { border-color:#5B8C8F !important; box-shadow:0 0 0 3px rgba(91,140,143,0.1) !important; }
+.form-input:focus,.form-select:focus,.form-textarea:focus { border-color:#497072 !important; box-shadow:0 0 0 3px rgba(73,112,114,0.1) !important; }
 .form-section { animation:slide-in 0.3s ease both; }
 .form-section:nth-child(1){animation-delay:0.05s;}
 .form-section:nth-child(2){animation-delay:0.1s;}
@@ -30,10 +30,10 @@ input[type=number]{-moz-appearance:textfield;}
 }
 `
 
-const PRIMARY      = '#5B8C8F'
+const PRIMARY      = '#497072'
 const PRIMARY_DARK = '#4A7679'
 const TEXT_DARK    = '#2C3E3F'
-const TEXT_MUTED   = '#6B8A8C'
+const TEXT_MUTED   = '#556E70'
 const BORDER       = '#DCE5E5'
 const CARD_BG      = '#FFFFFF'
 const ERROR_BG     = '#FDF5F5'

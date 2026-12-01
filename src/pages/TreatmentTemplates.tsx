@@ -14,8 +14,8 @@ const getStoredLang = (): 'ar' | 'en' =>
 const globalCss = `
 .templates-shell { animation: fade-up 0.4s cubic-bezier(0.2,0.9,0.4,1.1) both; }
 .form-input:focus, .form-textarea:focus {
-  border-color: #5B8C8F !important;
-  box-shadow: 0 0 0 3px rgba(91,140,143,0.1) !important;
+  border-color: #497072 !important;
+  box-shadow: 0 0 0 3px rgba(73,112,114,0.1) !important;
   outline: none;
 }
 @media(max-width:768px) {

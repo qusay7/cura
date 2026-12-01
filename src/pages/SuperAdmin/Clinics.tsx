@@ -16,15 +16,15 @@ const globalCss = `
 }
 .form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .form-field { display: flex; flex-direction: column; gap: 6px; }
-.form-label { font-size: 12px; font-weight: 600; color: #6B8A8C; text-transform: uppercase; letter-spacing: 0.5px; }
+.form-label { font-size: 12px; font-weight: 600; color: #556E70; text-transform: uppercase; letter-spacing: 0.5px; }
 .form-input {
   padding: 12px 16px; border: 1px solid #DCE5E5; border-radius: 14px;
   font-size: 14px; font-family: inherit; color: #2C3E3F; background: #FFFFFF; transition: all 0.2s ease;
 }
-.form-input:focus { outline: none; border-color: #5B8C8F; box-shadow: 0 0 0 3px rgba(91, 140, 143, 0.1); }
+.form-input:focus { outline: none; border-color: #497072; box-shadow: 0 0 0 3px rgba(91, 140, 143, 0.1); }
 .table-container { background: #FFFFFF; border-radius: 24px; border: 1px solid #DCE5E5; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.02); }
 .clinics-table { width: 100%; border-collapse: collapse; }
-.clinics-table th { padding: 14px 16px; text-align: right; font-size: 12px; font-weight: 600; color: #6B8A8C; background: #F8FAFA; border-bottom: 1px solid #DCE5E5; text-transform: uppercase; letter-spacing: 0.5px; }
+.clinics-table th { padding: 14px 16px; text-align: right; font-size: 12px; font-weight: 600; color: #556E70; background: #F8FAFA; border-bottom: 1px solid #DCE5E5; text-transform: uppercase; letter-spacing: 0.5px; }
 .clinics-table td { padding: 14px 16px; font-size: 13px; color: #2C3E3F; border-bottom: 1px solid #DCE5E5; }
 .clinics-table tr:last-child td { border-bottom: none; }
 .clinic-row { transition: background 0.2s ease; }
@@ -33,22 +33,22 @@ const globalCss = `
 .status-active { background: rgba(74,118,121,0.15); color: #4A7679; }
 .status-inactive { background: rgba(196,167,125,0.15); color: #79674D; }
 .status-expired { background: rgba(192,57,43,0.12); color: #C0392B; }
-.btn-primary { background: #5B8C8F; color: white; border: none; border-radius: 14px; padding: 10px 24px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 8px; }
-.btn-primary:hover { background: #4A7679; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(91,140,143,0.2); }
+.btn-primary { background: #497072; color: white; border: none; border-radius: 14px; padding: 10px 24px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 8px; }
+.btn-primary:hover { background: #4A7679; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(73,112,114,0.2); }
 .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
-.btn-secondary { background: transparent; border: 1px solid #DCE5E5; border-radius: 14px; padding: 10px 20px; font-size: 13px; font-weight: 500; color: #6B8A8C; cursor: pointer; transition: all 0.2s ease; }
-.btn-secondary:hover { background: #E8F0F0; border-color: #5B8C8F; }
-.btn-details { background: #E8F0F0; border: 1px solid #DCE5E5; border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 500; color: #5B8C8F; cursor: pointer; transition: all 0.2s ease; }
-.btn-details:hover { background: #5B8C8F; color: white; border-color: #5B8C8F; }
+.btn-secondary { background: transparent; border: 1px solid #DCE5E5; border-radius: 14px; padding: 10px 20px; font-size: 13px; font-weight: 500; color: #556E70; cursor: pointer; transition: all 0.2s ease; }
+.btn-secondary:hover { background: #E8F0F0; border-color: #497072; }
+.btn-details { background: #E8F0F0; border: 1px solid #DCE5E5; border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 500; color: #497072; cursor: pointer; transition: all 0.2s ease; }
+.btn-details:hover { background: #497072; color: white; border-color: #497072; }
 .btn-toggle { border: none; border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 500; cursor: pointer; transition: all 0.2s ease; }
 .btn-toggle-active { background: rgba(196,167,125,0.15); color: #79674D; }
 .btn-toggle-active:hover { background: #79674D; color: white; }
 .btn-toggle-inactive { background: rgba(74,118,121,0.15); color: #4A7679; }
 .btn-toggle-inactive:hover { background: #4A7679; color: white; }
 .alert-error { background: #FDF5F5; border: 1px solid #79674D; border-radius: 14px; padding: 14px 18px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: flex-start; color: #79674D; }
-.alert-success { background: #E8F0F0; border: 1px solid #5B8C8F; border-radius: 14px; padding: 14px 18px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: flex-start; color: #2C3E3F; }
+.alert-success { background: #E8F0F0; border: 1px solid #497072; border-radius: 14px; padding: 14px 18px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: flex-start; color: #2C3E3F; }
 .loading-container { display: flex; align-items: center; justify-content: center; height: 60vh; }
-.loading-spinner { width: 48px; height: 48px; border-radius: 50%; border: 3px solid #E8F0F0; border-top-color: #5B8C8F; animation: spin 0.8s linear infinite; margin: 0 auto 16px; }
+.loading-spinner { width: 48px; height: 48px; border-radius: 50%; border: 3px solid #E8F0F0; border-top-color: #497072; animation: spin 0.8s linear infinite; margin: 0 auto 16px; }
 .empty-state { text-align: center; padding: 60px 24px; }
 .empty-icon { font-size: 64px; opacity: 0.5; margin-bottom: 16px; }
 @media(max-width: 1024px) { .form-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -628,7 +628,7 @@ export default function SuperAdminClinics() {
                         background: billingCycle === cycle ? PRIMARY : CARD_BG,
                         color: billingCycle === cycle ? '#fff' : TEXT_MUTED,
                         transition: 'all 0.2s',
-                        boxShadow: billingCycle === cycle ? '0 2px 8px rgba(91,140,143,0.2)' : 'none',
+                        boxShadow: billingCycle === cycle ? '0 2px 8px rgba(73,112,114,0.2)' : 'none',
                       }}
                     >
                       {cycle === 'monthly' ? `📅 ${t.monthly}` : `📆 ${t.yearly}`}

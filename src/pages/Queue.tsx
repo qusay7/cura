@@ -201,7 +201,7 @@ const globalCss = `
 }
 
 .patient-info-card:hover {
-  border-color: #5B8C8F;
+  border-color: #497072;
   box-shadow: 0 4px 12px rgba(91, 140, 143, 0.1);
 }
 
@@ -221,7 +221,7 @@ const globalCss = `
 .patient-info-label {
   font-size: 10px;
   font-weight: 600;
-  color: #6B8A8C;
+  color: #556E70;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -233,7 +233,7 @@ const globalCss = `
 }
 
 .form-input:focus, .form-select:focus {
-  border-color: #5B8C8F !important;
+  border-color: #497072 !important;
   box-shadow: 0 0 0 3px rgba(91, 140, 143, 0.1) !important;
   outline: none;
 }

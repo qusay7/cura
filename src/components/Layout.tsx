@@ -83,7 +83,7 @@ const layoutCss = `
   top: 0;
   z-index: 100;
   background: #FFFFFF;
-  border-bottom: 1px solid rgba(91,140,143,0.12);
+  border-bottom: 1px solid rgba(73,112,114,0.12);
   padding: 10px 20px;
   display: flex;
   justify-content: space-between;
@@ -142,7 +142,7 @@ const layoutCss = `
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #5B8C8F 0%, #8BAFB1 100%);
+  background: linear-gradient(135deg, #497072 0%, #8BAFB1 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -154,28 +154,28 @@ const layoutCss = `
 
 .user-info { text-align: right; }
 .user-name { font-size: 13px; font-weight: 600; color: #2C3E3F; margin: 0; }
-.user-role { font-size: 10px; color: #6B8A8C; margin: 0; }
+.user-role { font-size: 10px; color: #556E70; margin: 0; }
 
 /* Logout Button */
 .logout-top-btn {
   background: none;
-  border: 1px solid rgba(91,140,143,0.25);
+  border: 1px solid rgba(73,112,114,0.25);
   border-radius: 40px;
   padding: 7px 14px;
   font-size: 12px;
-  color: #5B8C8F;
+  color: #497072;
   cursor: pointer;
   transition: all 0.2s ease;
   white-space: nowrap;
   flex-shrink: 0;
 }
-.logout-top-btn:hover { background: rgba(91,140,143,0.1); border-color: #5B8C8F; }
+.logout-top-btn:hover { background: rgba(73,112,114,0.1); border-color: #497072; }
 
 /* Hamburger */
 .hamburger-btn {
   display: none;
   background: #FFFFFF;
-  border: 1px solid rgba(91,140,143,0.2);
+  border: 1px solid rgba(73,112,114,0.2);
   border-radius: 12px;
   width: 40px;
   height: 40px;
@@ -242,8 +242,8 @@ const layoutCss = `
   transition: all 0.3s ease;
 }
 
-.layout-shell[dir=rtl] .sidebar { border-left: 1px solid rgba(91,140,143,0.12); border-right: none; }
-.layout-shell[dir=ltr] .sidebar { border-right: 1px solid rgba(91,140,143,0.12); border-left: none; }
+.layout-shell[dir=rtl] .sidebar { border-left: 1px solid rgba(73,112,114,0.12); border-right: none; }
+.layout-shell[dir=ltr] .sidebar { border-right: 1px solid rgba(73,112,114,0.12); border-left: none; }
 
 .sidebar-overlay {
   position: fixed; top:0; left:0; right:0; bottom:0;
@@ -283,12 +283,12 @@ const layoutCss = `
   font-weight: 500;
   color: #5C6F73;
 }
-.nav-btn:hover { background: #E8F0F0; color: #5B8C8F; }
-.nav-btn.active { background: #E8F0F0; color: #5B8C8F; font-weight: 600; }
+.nav-btn:hover { background: #E8F0F0; color: #497072; }
+.nav-btn.active { background: #E8F0F0; color: #497072; font-weight: 600; }
 .nav-btn.active .nav-indicator { opacity: 1; }
 .nav-indicator {
   width: 3px; height: 22px;
-  background: #5B8C8F;
+  background: #497072;
   border-radius: 100px;
   opacity: 0;
   transition: opacity 0.2s;
@@ -321,17 +321,17 @@ const layoutCss = `
 /* Lang Toggle */
 .lang-toggle { display:flex; gap:4px; background:#E8EDEE; border-radius:100px; padding:3px; }
 .lang-btn { border:none; border-radius:100px; padding:5px 13px; font-size:11px; font-weight:600; cursor:pointer; transition:all 0.2s; background:transparent; color:#8BAFB1; }
-.lang-btn.active { background:#5B8C8F; color:#FFFFFF; box-shadow:0 2px 4px rgba(91,140,143,0.2); }
+.lang-btn.active { background:#497072; color:#FFFFFF; box-shadow:0 2px 4px rgba(73,112,114,0.2); }
 
 /* Logout */
 .logout-btn {
-  width:100%; border:1px solid rgba(91,140,143,0.25);
-  background:rgba(91,140,143,0.05); color:#5B8C8F;
+  width:100%; border:1px solid rgba(73,112,114,0.25);
+  background:rgba(73,112,114,0.05); color:#497072;
   border-radius:12px; padding:10px; font-size:13px; font-weight:500;
   cursor:pointer; transition:all 0.2s; font-family:inherit;
   display:flex; align-items:center; justify-content:center; gap:8px;
 }
-.logout-btn:hover { background:rgba(91,140,143,0.12); border-color:rgba(91,140,143,0.4); }
+.logout-btn:hover { background:rgba(73,112,114,0.12); border-color:rgba(73,112,114,0.4); }
 
 /* Main Content */
 .main-content {
@@ -422,9 +422,9 @@ const layoutCss = `
 }
 `
 
-const PRIMARY = '#5B8C8F'
+const PRIMARY = '#497072'
 const TEXT_DARK = '#2C3E3F'
-const TEXT_MUTED = '#6B8A8C'
+const TEXT_MUTED = '#556E70'
 const BORDER = '#DCE5E5'
 
 const LANG_KEY = 'cura-lang'
@@ -606,8 +606,8 @@ const Sidebar = ({ lang, isAr, onNavigate, hasElectronicInvoicing, hasMultipleDe
   return (
     <>
       {/* Logo & Clinic */}
-      <div style={{ padding: '20px 16px 16px', borderBottom: '1px solid rgba(91,140,143,0.1)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
-        <div style={{ width: 52, height: 52, borderRadius: 14, background: `linear-gradient(135deg, ${PRIMARY} 0%, #8BAFB1 100%)`, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 12px rgba(91,140,143,0.2)' }}>
+      <div style={{ padding: '20px 16px 16px', borderBottom: '1px solid rgba(73,112,114,0.1)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
+        <div style={{ width: 52, height: 52, borderRadius: 14, background: `linear-gradient(135deg, ${PRIMARY} 0%, #8BAFB1 100%)`, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 12px rgba(73,112,114,0.2)' }}>
           <img src={logo} alt="CURA" style={{ width: 36, height: 36, objectFit: 'contain', filter: 'brightness(0) invert(1)' }} />
         </div>
         {user.clinicName && <p style={{ fontSize: 15, color: TEXT_DARK, textAlign: 'center', margin: 0, fontWeight: 600, wordBreak: 'break-word' }}>{user.clinicName}</p>}
@@ -646,11 +646,11 @@ const Sidebar = ({ lang, isAr, onNavigate, hasElectronicInvoicing, hasMultipleDe
       </nav>
 
       {/* Footer */}
-      <div style={{ padding: '12px 10px 16px', borderTop: '1px solid rgba(91,140,143,0.08)', display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <div style={{ padding: '12px 10px 16px', borderTop: '1px solid rgba(73,112,114,0.08)', display: 'flex', flexDirection: 'column', gap: 10 }}>
         {/* إعادة تشغيل الجولة التعريفية */}
         {onStartTour && (
           <button type="button" onClick={onStartTour}
-            style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, width: '100%', border: `1px solid rgba(91,140,143,0.25)`, background: 'rgba(91,140,143,0.05)', color: PRIMARY, borderRadius: 12, padding: '8px', fontSize: 12, fontWeight: 500, cursor: 'pointer', fontFamily: 'inherit' }}>
+            style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, width: '100%', border: `1px solid rgba(73,112,114,0.25)`, background: 'rgba(73,112,114,0.05)', color: PRIMARY, borderRadius: 12, padding: '8px', fontSize: 12, fontWeight: 500, cursor: 'pointer', fontFamily: 'inherit' }}>
             <i className="ti ti-compass" style={{ fontSize: 14 }} />
             {isAr ? 'جولة تعريفية' : 'Take a tour'}
           </button>

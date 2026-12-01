@@ -29,7 +29,7 @@ const globalCss = `
   .edit-appointment-shell * { box-sizing:border-box; }
 
   .form-input:focus, .form-select:focus, .form-textarea:focus {
-    border-color: #5B8C8F !important;
+    border-color: #497072 !important;
     box-shadow: 0 0 0 3px rgba(91, 140, 143, 0.1) !important;
   }
 
@@ -43,7 +43,7 @@ const globalCss = `
   }
 
   .disabled-message:hover { 
-    border-color:#5B8C8F; 
+    border-color:#497072; 
     background:#F8FAFA; 
   }
 
@@ -56,8 +56,8 @@ const globalCss = `
   }
 
   .calendar-container:hover { 
-    border-color:#5B8C8F; 
-    box-shadow:0 4px 12px rgba(91,140,143,0.1); 
+    border-color:#497072; 
+    box-shadow:0 4px 12px rgba(73,112,114,0.1); 
   }
 
   .calendar-container .rbc-toolbar { 
@@ -81,13 +81,13 @@ const globalCss = `
 
   .calendar-container .rbc-toolbar button:hover { 
     background:#E8F0F0; 
-    border-color:#5B8C8F; 
-    color:#5B8C8F; 
+    border-color:#497072; 
+    color:#497072; 
   }
 
   .calendar-container .rbc-toolbar button.rbc-active { 
-    background:#5B8C8F; 
-    border-color:#5B8C8F; 
+    background:#497072; 
+    border-color:#497072; 
     color:white; 
   }
 
@@ -104,12 +104,12 @@ const globalCss = `
     font-size:12px; 
     text-transform:uppercase; 
     letter-spacing:0.5px; 
-    color:#6B8A8C; 
+    color:#556E70; 
     border-bottom:1px solid #DCE5E5; 
   }
 
   .calendar-container .rbc-event { 
-    background:#5B8C8F; 
+    background:#497072; 
     border-radius:8px; 
     padding:4px 8px; 
     font-size:12px; 
@@ -120,7 +120,7 @@ const globalCss = `
   .calendar-container .rbc-event:hover { 
     background:#4A7679; 
     transform:scale(1.02); 
-    box-shadow:0 2px 8px rgba(91,140,143,0.3); 
+    box-shadow:0 2px 8px rgba(73,112,114,0.3); 
   }
 
   @media(max-width: 768px) {

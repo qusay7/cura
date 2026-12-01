@@ -12,9 +12,9 @@ import { getCurrencySymbol } from '../utils/i18n'
 import { showMessageBox } from '../utils/messageBox'
 const getStoredLang = (): 'ar' | 'en' => (localStorage.getItem('cura-lang') as 'ar' | 'en') || 'en'
 
-const PRIMARY      = '#5B8C8F'
+const PRIMARY      = '#497072'
 const TEXT_DARK    = '#2C3E3F'
-const TEXT_MUTED   = '#6B8A8C'
+const TEXT_MUTED   = '#556E70'
 const BORDER       = '#DCE5E5'
 const CARD_BG      = '#FFFFFF'
 const SUCCESS      = '#16A34A'
@@ -28,7 +28,7 @@ const css = `
 .staff-shell{animation:fade-up 0.4s ease both;}
 .staff-shell *{box-sizing:border-box;}
 .staff-card{transition:all 0.2s;cursor:pointer;}
-.staff-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(91,140,143,0.12)!important;}
+.staff-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(73,112,114,0.12)!important;}
 .form-inp,.form-sel{width:100%;padding:9px 12px;border:1px solid ${BORDER};border-radius:10px;font-size:13px;color:${TEXT_DARK};outline:none;background:${CARD_BG};font-family:inherit;}
 .form-inp:focus,.form-sel:focus{border-color:${PRIMARY};box-shadow:0 0 0 3px ${PRIMARY}18;}
 .tab-btn{padding:8px 18px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;border:1px solid ${BORDER};background:transparent;color:${TEXT_MUTED};transition:all 0.2s;}

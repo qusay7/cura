@@ -120,7 +120,7 @@ const globalCss = `
 .cura-left::-webkit-scrollbar-thumb,
 .cura-right::-webkit-scrollbar-thumb { background:#8BAFB1; border-radius:4px; }
 
-input:focus { border-color:#5B8C8F !important; box-shadow:0 0 0 3px rgba(91,140,143,0.12) !important; }
+input:focus { border-color:#497072 !important; box-shadow:0 0 0 3px rgba(73,112,114,0.12) !important; }
 
 .shake { animation:shake 0.4s ease; }
 
@@ -139,11 +139,11 @@ input:focus { border-color:#5B8C8F !important; box-shadow:0 0 0 3px rgba(91,140,
 
 const WHATSAPP = 'https://wa.me/962796139705'
 
-const P  = '#5B8C8F'
+const P  = '#497072'
 const PD = '#4A7679'
 const PS = '#E8F0F0'
 const TD = '#2C3E3F'
-const TM = '#6B8A8C'
+const TM = '#556E70'
 const BR = '#DCE5E5'
 const EB = '#FDF5F5'
 const ET = '#79674D'
@@ -186,11 +186,11 @@ const CheckIcon = () => (
 // ─── MedicalBg ────────────────────────────────────────────────────────────────
 const MedicalBg = () => (
   <svg style={{ position:'absolute', inset:0, width:'100%', height:'100%', pointerEvents:'none' }} viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
-    <defs><style>{`.med{fill:rgba(91,140,143,0.055);stroke:rgba(91,140,143,0.08);stroke-width:1}.medl{fill:rgba(91,140,143,0.035);stroke:rgba(91,140,143,0.06);stroke-width:1}`}</style></defs>
+    <defs><style>{`.med{fill:rgba(73,112,114,0.055);stroke:rgba(73,112,114,0.08);stroke-width:1}.medl{fill:rgba(73,112,114,0.035);stroke:rgba(73,112,114,0.06);stroke-width:1}`}</style></defs>
     <g transform="translate(270,60) rotate(20)">
       <circle cx="0" cy="0" r="32" className="medl"/><circle cx="0" cy="0" r="20" className="med"/>
-      <path d="M0,32 Q10,70 30,80 Q60,90 70,120" fill="none" stroke="rgba(91,140,143,0.07)" strokeWidth="7" strokeLinecap="round"/>
-      <path d="M0,32 Q-10,70 -28,80 Q-58,90 -68,120" fill="none" stroke="rgba(91,140,143,0.07)" strokeWidth="7" strokeLinecap="round"/>
+      <path d="M0,32 Q10,70 30,80 Q60,90 70,120" fill="none" stroke="rgba(73,112,114,0.07)" strokeWidth="7" strokeLinecap="round"/>
+      <path d="M0,32 Q-10,70 -28,80 Q-58,90 -68,120" fill="none" stroke="rgba(73,112,114,0.07)" strokeWidth="7" strokeLinecap="round"/>
     </g>
     <g transform="translate(50,310)" opacity=".5">
       <rect x="-6" y="-20" width="12" height="40" rx="3" className="medl"/>
@@ -240,7 +240,7 @@ const StatsDashboard = ({ lang }: { lang:'en'|'ar' }) => {
         {[88,72,61,45].map((w,i)=>(
           <div key={i} style={{ display:'flex', alignItems:'center', gap:8, marginBottom:8 }}>
             <div style={{ fontSize:10, color:TM, width:65, flexShrink:0 }}>{dt.depts[i]}</div>
-            <div style={{ flex:1, background:'rgba(91,140,143,0.15)', borderRadius:100, height:5, overflow:'hidden' }}>
+            <div style={{ flex:1, background:'rgba(73,112,114,0.15)', borderRadius:100, height:5, overflow:'hidden' }}>
               <div className="sd-bar" data-w={w} style={{ height:'100%', borderRadius:100, background:P, width:0, transition:'width 0.8s ease' }} />
             </div>
             <div style={{ fontSize:10, color:TD, fontWeight:500, width:30, textAlign:'right' }}>{w}%</div>
@@ -252,7 +252,7 @@ const StatsDashboard = ({ lang }: { lang:'en'|'ar' }) => {
         <div style={{ display:'flex', alignItems:'flex-end', gap:6, height:50 }}>
           {[60,80,100,75,90].map((h,i)=>(
             <div key={i} style={{ flex:1, display:'flex', flexDirection:'column', alignItems:'center', gap:5 }}>
-              <div className="sd-mb" data-h={h} style={{ width:'100%', background:i===2?P:'rgba(91,140,143,0.25)', borderRadius:'4px 4px 0 0', height:0, transition:'height 0.7s ease' }} />
+              <div className="sd-mb" data-h={h} style={{ width:'100%', background:i===2?P:'rgba(73,112,114,0.25)', borderRadius:'4px 4px 0 0', height:0, transition:'height 0.7s ease' }} />
               <div style={{ fontSize:8, color:TM }}>{dt.days[i]}</div>
             </div>
           ))}
