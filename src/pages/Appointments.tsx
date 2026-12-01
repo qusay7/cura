@@ -76,6 +76,7 @@ const T = {
     completed: 'مكتمل', cancelled: 'ملغي', riyal: 'د.أ',
     loadingMessage: 'جاري تحميل المواعيد', loadingSub: 'يرجى الانتظار أثناء تحميل جدول المواعيد',
     today: 'اليوم', tomorrow: 'غداً', filterAll: 'الكل', filterUpcoming: 'القادمة', filterToday: 'اليوم',
+    archivePlaceholder: '📁 سجل سابق', archiveCurrent: 'السنة الحالية',
     searchPatient: 'بحث عن مريض...', searchDoctor: 'بحث عن طبيب...',
     searchDateFrom: 'من تاريخ', searchDateTo: 'إلى تاريخ', clearDate: 'مسح التاريخ',
     confirm: 'تأكيد', complete: 'مكتمل', cancel: 'إلغاء', edit: 'تعديل',
@@ -106,6 +107,7 @@ const T = {
     completed: 'Completed', cancelled: 'Cancelled', riyal: 'JD',
     loadingMessage: 'Loading Appointments', loadingSub: 'Please wait while we load appointment data',
     today: 'Today', tomorrow: 'Tomorrow', filterAll: 'All', filterUpcoming: 'Upcoming', filterToday: 'Today',
+    archivePlaceholder: '📁 Archive', archiveCurrent: 'Current year',
     searchPatient: 'Search patient...', searchDoctor: 'Search doctor...',
     searchDateFrom: 'From date', searchDateTo: 'To date', clearDate: 'Clear date',
     confirm: 'Confirm', complete: 'Complete', cancel: 'Cancel', edit: 'Edit',
@@ -194,6 +196,7 @@ const FilterBar = ({
   currentFilter, onFilterChange, statusFilter, onStatusFilterChange,
   searchPatient, onSearchPatientChange, searchDoctor, onSearchDoctorChange,
   searchDateFrom, onSearchDateFromChange, searchDateTo, onSearchDateToChange, lang,
+  archiveYear, onArchiveYearChange,
 }: {
   currentFilter: string; onFilterChange: (f:string)=>void;
   statusFilter: string; onStatusFilterChange: (f:string)=>void;
@@ -202,6 +205,7 @@ const FilterBar = ({
   searchDateFrom: Date|null; onSearchDateFromChange: (v:Date|null)=>void;
   searchDateTo: Date|null; onSearchDateToChange: (v:Date|null)=>void;
   lang: 'ar'|'en';
+  archiveYear: string; onArchiveYearChange: (v:string)=>void;
 }) => {
   const t = { ...T[lang], riyal: getCurrencySymbol(lang) }; const isAr = lang==='ar'; const hasDateFilter = searchDateFrom||searchDateTo
   
@@ -218,6 +222,11 @@ const FilterBar = ({
     { value:'completed',  label:t.completed,  icon:'✔️', color:PRIMARY,   bg:PRIMARY_SOFT },
     { value:'cancelled',  label:t.cancelled,  icon:'✕',  color:'#EF4444', bg:'#FFF5F5' },
   ]
+
+  // ✅ آلية الأرشفة — القائمة الرئيسية تعرض السنة الحالية فقط افتراضياً (أداء)،
+  // فهذا المنسدل يسمح بالرجوع لسجل سنة سابقة بضغطة واحدة بدل تحديد مدى تاريخ يدوياً
+  const currentYear = new Date().getFullYear()
+  const archiveYears = Array.from({ length: 5 }, (_, i) => currentYear - 1 - i)
 
   return (
     <div style={{ marginBottom:24 }}>
@@ -245,6 +254,26 @@ const FilterBar = ({
             </button>
           ))}
         </div>
+
+        {/* Archive year picker */}
+        <select
+          value={archiveYear}
+          onChange={e => onArchiveYearChange(e.target.value)}
+          style={{
+            padding:'0 14px',
+            borderRadius:12,
+            fontSize:12,
+            fontWeight:600,
+            background:archiveYear ? PRIMARY : CARD_BG,
+            color:archiveYear ? '#FFFFFF' : TEXT_MUTED,
+            border:`1px solid ${archiveYear ? PRIMARY : BORDER}`,
+            cursor:'pointer',
+            fontFamily:'inherit',
+          }}
+        >
+          <option value="">{t.archivePlaceholder}</option>
+          {archiveYears.map(y => <option key={y} value={y}>{y}</option>)}
+        </select>
 
         {/* Status buttons */}
         <div style={{ display:'flex', gap:6, flexWrap:'wrap' }}>
@@ -1034,6 +1063,7 @@ export default function Appointments() {
   const [searchDoctor, setSearchDoctor] = useState('')
   const [searchDateFrom, setSearchDateFrom] = useState<Date | null>(null)
   const [searchDateTo, setSearchDateTo] = useState<Date | null>(null)
+  const [archiveYear, setArchiveYear] = useState('')
   const [page, setPage] = useState(1)
   const [totalCount, setTotalCount] = useState(0)
   const [stats, setStats] = useState<AppointmentsStats | null>(null)
@@ -1043,10 +1073,21 @@ export default function Appointments() {
   const [toastError, setToastError] = useState('')
 
   // ✅ أي تغيير بالفلاتر يرجّع لأول صفحة — إلا البحث النصي، المؤجَّل (debounce) بالأسفل
-  const changeFilter = (f: string) => { setFilter(f); setPage(1) }
+  const changeFilter = (f: string) => { setFilter(f); setArchiveYear(''); setPage(1) }
   const changeStatusFilter = (f: string) => { setStatusFilter(f); setPage(1) }
-  const changeSearchDateFrom = (d: Date | null) => { setSearchDateFrom(d); setPage(1) }
-  const changeSearchDateTo = (d: Date | null) => { setSearchDateTo(d); setPage(1) }
+  const changeSearchDateFrom = (d: Date | null) => { setSearchDateFrom(d); setArchiveYear(''); setPage(1) }
+  const changeSearchDateTo = (d: Date | null) => { setSearchDateTo(d); setArchiveYear(''); setPage(1) }
+  // ✅ اختيار سنة من منسدل الأرشيف — يضبط مدى التاريخ لكامل تلك السنة مباشرة
+  // بدل اضطرار المستخدم لتحديد "من/إلى" يدوياً بالتقويم
+  const selectArchiveYear = (yearStr: string) => {
+    setArchiveYear(yearStr)
+    setFilter('all')
+    if (!yearStr) { setSearchDateFrom(null); setSearchDateTo(null); setPage(1); return }
+    const year = parseInt(yearStr, 10)
+    setSearchDateFrom(new Date(year, 0, 1))
+    setSearchDateTo(new Date(year, 11, 31, 23, 59, 59))
+    setPage(1)
+  }
 
   useEffect(() => {
     const timer = setTimeout(() => { setSearchPatient(searchPatientInput); setPage(1) }, 400)
@@ -1277,7 +1318,8 @@ export default function Appointments() {
         <div className="no-print">
           <FilterBar currentFilter={filter} onFilterChange={changeFilter} statusFilter={statusFilter} onStatusFilterChange={changeStatusFilter}
             searchPatient={searchPatientInput} onSearchPatientChange={setSearchPatientInput} searchDoctor={searchDoctorInput} onSearchDoctorChange={setSearchDoctorInput}
-            searchDateFrom={searchDateFrom} onSearchDateFromChange={changeSearchDateFrom} searchDateTo={searchDateTo} onSearchDateToChange={changeSearchDateTo} lang={lang} />
+            searchDateFrom={searchDateFrom} onSearchDateFromChange={changeSearchDateFrom} searchDateTo={searchDateTo} onSearchDateToChange={changeSearchDateTo} lang={lang}
+            archiveYear={archiveYear} onArchiveYearChange={selectArchiveYear} />
         </div>
 
         {/* رسالة لا مواعيد */}
@@ -1322,7 +1364,7 @@ export default function Appointments() {
                         <span style={{ fontSize:48, opacity:0.5 }}>📅</span>
                         <p style={{ fontSize:14, color:TEXT_MUTED, marginTop:12 }}>{t.noAppointments}</p>
                         {hasActiveFilters ? (
-                          <button onClick={()=>{setFilter('all');setStatusFilter('all_status');setSearchPatientInput('');setSearchPatient('');setSearchDoctorInput('');setSearchDoctor('');setSearchDateFrom(null);setSearchDateTo(null);setPage(1)}}
+                          <button onClick={()=>{setFilter('all');setStatusFilter('all_status');setSearchPatientInput('');setSearchPatient('');setSearchDoctorInput('');setSearchDoctor('');setSearchDateFrom(null);setSearchDateTo(null);setArchiveYear('');setPage(1)}}
                             style={{ background:'none', border:'none', color:PRIMARY, fontSize:12, cursor:'pointer', marginTop:8, textDecoration:'underline' }}>
                             {t.clearAllFilters}
                           </button>
