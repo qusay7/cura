@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Routes, Route } from 'react-router-dom'
 import Patients from './Patients'
 import api from '../api/axios'
+import type { AxiosRequestConfig } from 'axios'
 import type { Patient } from '../types'
 
 vi.mock('../api/axios', () => ({
@@ -44,13 +45,13 @@ const patient = (overrides: Partial<Patient> = {}): Patient => ({
 // أصبحت على السيرفر (عبر params.search) بدل الفلترة بالجافاسكريبت محلياً —
 // نحاكي ذلك بتصفية القائمة الثابتة بنفس المنطق القديم حسب params.search.
 function mockPatientsGet(allPatients: Patient[] | Error) {
-  mockedApi.get.mockImplementation((url: string, config?: { params?: { search?: string } }) => {
+  mockedApi.get.mockImplementation((url: string, config?: AxiosRequestConfig) => {
     if (url === '/clinics/letterhead') return Promise.resolve({ data: {} })
     if (allPatients instanceof Error) {
       if (url === '/patients/paged' || url === '/patients/stats') return Promise.reject(allPatients)
       return Promise.reject(new Error(`unexpected GET ${url}`))
     }
-    const search = config?.params?.search?.toLowerCase()
+    const search = (config?.params as { search?: string } | undefined)?.search?.toLowerCase()
     const filtered = search ? allPatients.filter(p => p.fullName.toLowerCase().includes(search)) : allPatients
     if (url === '/patients/paged') {
       return Promise.resolve({ data: { items: filtered, totalCount: filtered.length } })
