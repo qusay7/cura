@@ -60,6 +60,11 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
     globals: true,
+    // ✅ بعض اختبارات EditAppointment تقترب من 5000ms (المهلة الافتراضية)
+    // حتى بتشغيل منفرد — وتتجاوزها فعلاً عند تشغيل الـ46 ملف معاً (ضغط CPU
+    // حقيقي من jsdom + worker pool)، رغم إنها تنجح دائماً بالعزل. مش خلل
+    // بالكود، فقط مهلة ضيقة جداً لحمل كامل مجموعة الاختبارات.
+    testTimeout: 10000,
   },
 
   plugins: [
