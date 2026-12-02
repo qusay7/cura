@@ -679,7 +679,7 @@ const Sidebar = ({ lang, isAr, onNavigate, hasElectronicInvoicing, hasMultipleDe
           const refreshToken = localStorage.getItem('refreshToken')
           // ✅ نحتفظ برابط العيادة قبل ما نمسح localStorage
           const clinicSubdomain = localStorage.getItem('clinicSubdomain')
-          try { const { default: api } = await import('../api/axios'); await api.post('/auth/logout', { refreshToken }) }
+          try { await api.post('/auth/logout', { refreshToken }) }
           finally {
             localStorage.clear()
             window.location.href = clinicSubdomain ? `/login/${clinicSubdomain}` : '/login'
