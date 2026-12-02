@@ -29,9 +29,13 @@ if ($LASTEXITCODE -ne 0) {
 Write-Host "Now at commit: $(git rev-parse --short HEAD)" -ForegroundColor DarkGray
 
 Step "Installing packages (if changed)"
-npm install
+# ✅ "npm install" can itself rewrite package-lock.json (platform/npm-version
+# differences), leaving an uncommitted local diff that blocks the NEXT
+# deploy's "git pull" - exactly what happened on 2026-12-02. "npm ci"
+# installs strictly from the lockfile and never modifies it.
+npm ci
 if ($LASTEXITCODE -ne 0) {
-    Write-Host "`nnpm install FAILED - stopping here." -ForegroundColor Red
+    Write-Host "`nnpm ci FAILED - stopping here." -ForegroundColor Red
     exit 1
 }
 
