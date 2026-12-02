@@ -8,6 +8,13 @@ vi.mock('./api/axios', () => ({
   default: { get: vi.fn() },
 }))
 
+// ECGAnimation draws to a <canvas>, which jsdom doesn't implement — irrelevant
+// here, and LoadingScreen (the Suspense fallback App.tsx renders for every
+// lazy route) renders it for real otherwise, crashing on canvas.getContext('2d') === null.
+vi.mock('./components/ECGAnimation', () => ({
+  ECGAnimation: () => null,
+}))
+
 const mockedApi = vi.mocked(api, true)
 
 function renderApp(initialEntry = '/') {
