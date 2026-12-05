@@ -116,7 +116,7 @@ export default defineConfig({
             src: '/icons/icon-192x192.png',
             sizes: '192x192',
             type: 'image/png',
-            purpose: 'any maskable',
+            purpose: 'any',
           },
           {
             src: '/icons/icon-384x384.png',
@@ -127,7 +127,24 @@ export default defineConfig({
             src: '/icons/icon-512x512.png',
             sizes: '512x512',
             type: 'image/png',
-            purpose: 'any maskable',
+            purpose: 'any',
+          },
+          // ✅ "any maskable" بملف واحد كانت تخلي أندرويد يقص الشعار فعلياً —
+          // الشعار يمتد لـ54% من المركز بينما "منطقة الأمان" لقص maskable نصف
+          // قطرها 40% بس، فحوالي 15% من الشعار والنص ينقص عند القص الدائري/
+          // المربع-دائري. نسختان منفصلتان هنا بهامش إضافي (محتوى يصل 38% بالكثير)
+          // تبقى ضمن منطقة الأمان بأي شكل قص يطبّقه النظام
+          {
+            src: '/icons/icon-192x192-maskable.png',
+            sizes: '192x192',
+            type: 'image/png',
+            purpose: 'maskable',
+          },
+          {
+            src: '/icons/icon-512x512-maskable.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'maskable',
           },
         ],
       },
